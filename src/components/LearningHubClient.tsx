@@ -226,51 +226,65 @@ export function LearningHubClient({
                 (t) => t.subjectId === subj.id && (levelFilter === "All" || t.level === levelFilter)
               );
               if (subjTopics.length === 0) return null;
+              // Group topics by Chapter inside each Subject
+              const chapters = Array.from(new Set(subjTopics.map((t) => t.chapter)));
               return (
-                <div key={subj.id} className="space-y-1.5">
+                <div key={subj.id} className="space-y-2.5">
                   <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#321078] px-2 pt-2 border-t border-[#E8E9F0]">
                     {subj.name}
                   </h2>
-                  <div className="space-y-1">
-                    {subjTopics.map((topic) => {
-                      const active = topic.id === activeTopic.id;
-                      const done = Boolean(progressMap[topic.id]?.completed);
-                      const shortLvl = topic.level.startsWith("Level 1")
-                        ? "L1"
-                        : topic.level.startsWith("Level 2")
-                        ? "L2"
-                        : "L3";
+                  <div className="space-y-3">
+                    {chapters.map((chapterName) => {
+                      const chapterTopics = subjTopics.filter((t) => t.chapter === chapterName);
                       return (
-                        <button
-                          key={topic.id}
-                          type="button"
-                          onClick={() => selectTopic(topic.id)}
-                          className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
-                            active
-                              ? "bg-[#4B16A8] text-white font-semibold"
-                              : "text-[#202033] hover:bg-white"
-                          }`}
-                        >
-                          <span className="flex items-center gap-1.5 min-w-0">
-                            <span
-                              className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
-                                active
-                                  ? "bg-white/20 text-white"
-                                  : shortLvl === "L1"
-                                  ? "bg-emerald-100 text-emerald-800"
-                                  : shortLvl === "L2"
-                                  ? "bg-amber-100 text-amber-800"
-                                  : "bg-purple-100 text-[#321078]"
-                              }`}
-                            >
-                              {shortLvl}
-                            </span>
-                            <span className="truncate">{topic.title}</span>
-                          </span>
-                          <span className="flex items-center gap-1 shrink-0">
-                            {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-                          </span>
-                        </button>
+                        <div key={chapterName} className="space-y-1">
+                          <p className="text-[11px] font-bold text-[#4B16A8] px-2">
+                            {chapterName}
+                          </p>
+                          <div className="space-y-1 pl-1">
+                            {chapterTopics.map((topic) => {
+                              const active = topic.id === activeTopic.id;
+                              const done = Boolean(progressMap[topic.id]?.completed);
+                              const shortLvl = topic.level.startsWith("Level 1")
+                                ? "L1"
+                                : topic.level.startsWith("Level 2")
+                                ? "L2"
+                                : "L3";
+                              return (
+                                <button
+                                  key={topic.id}
+                                  type="button"
+                                  onClick={() => selectTopic(topic.id)}
+                                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
+                                    active
+                                      ? "bg-[#4B16A8] text-white font-semibold"
+                                      : "text-[#202033] hover:bg-white"
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-1.5 min-w-0">
+                                    <span
+                                      className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
+                                        active
+                                          ? "bg-white/20 text-white"
+                                          : shortLvl === "L1"
+                                          ? "bg-emerald-100 text-emerald-800"
+                                          : shortLvl === "L2"
+                                          ? "bg-amber-100 text-amber-800"
+                                          : "bg-purple-100 text-[#321078]"
+                                      }`}
+                                    >
+                                      {shortLvl}
+                                    </span>
+                                    <span className="truncate">{topic.title}</span>
+                                  </span>
+                                  <span className="flex items-center gap-1 shrink-0">
+                                    {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
                       );
                     })}
                   </div>
