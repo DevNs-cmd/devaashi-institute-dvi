@@ -464,6 +464,13 @@ public class GradeBook {
     ],
     explanation: [
       "Python uses 4-space indentation instead of curly braces, making code clean and readable.",
+      "Variables are dynamically typed: assigning x = 10 creates an integer, and assigning name = 'Aarav' creates a string. Use type(x) anytime to inspect a variable's runtime type.",
+      "Conditional statements (if / elif / else) and loops (for / while) control program flow, while enumerate() gives both the index and value during iteration.",
+    ],
+    commonMistakes: [
+      "Mixing tabs and spaces for indentation, which raises IndentationError.",
+      "Using = (assignment) instead of == (comparison) inside if conditions.",
+      "Forgetting that range(1, 5) stops at 4 (the end value is exclusive).",
     ],
     terminology: [
       { term: "Indentation", definition: "Leading whitespace grouping statements inside blocks." },

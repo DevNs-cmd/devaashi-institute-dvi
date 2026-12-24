@@ -145,6 +145,12 @@ SELECT student, amount FROM fees WHERE amount > (SELECT AVG(amount) FROM fees);`
     ],
     explanation: [
       "NumPy stores homogeneous numerical data in contiguous memory blocks, enabling C-speed vectorized operations in Python.",
+      "Unlike Python lists that store pointers to scattered objects, a NumPy ndarray packs numbers tightly in RAM. This lets CPUs process thousands of elements in a single vectorized instruction.",
+      "Understanding arr.shape (dimensions), arr.ndim (number of axes), and arr.dtype (int64, float32) is essential before feeding data into Pandas or TensorFlow.",
+    ],
+    commonMistakes: [
+      "Confusing arr.shape (tuple of dimensions) with arr.size (total element count).",
+      "Mixing strings and numbers inside one NumPy array, which forces every element to become text.",
     ],
     terminology: [
       { term: "ndarray", definition: "NumPy's N-dimensional array object." },
@@ -411,6 +417,12 @@ print("Department Totals:", totals)`,
     ],
     explanation: [
       "TensorFlow represents all data and weights as Tensors. Unlike tf.constant (immutable), tf.Variable stores model weights updated during training.",
+      "A 0D tensor is a single number (scalar), a 1D tensor is a vector, a 2D tensor is a matrix (rows × features), and a 3D/4D tensor represents sequences or image batches (batch × height × width × channels).",
+      "Because TensorFlow tensors mirror NumPy array semantics, converting between np.array and tf.Tensor is seamless.",
+    ],
+    commonMistakes: [
+      "Passing mismatched tensor shapes into matrix multiplication or Dense layers.",
+      "Forgetting to cast integer pixel values (0–255) to float32 (0.0–1.0) before training.",
     ],
     terminology: [
       { term: "Tensor", definition: "Multi-dimensional array supporting CPU/GPU acceleration." },

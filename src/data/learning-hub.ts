@@ -28,6 +28,7 @@ export interface HubTopic {
   explanation: string[];
   terminology: { term: string; definition: string }[];
   steps: string[];
+  commonMistakes?: string[];
   codeExample?: {
     language: "html" | "css" | "javascript" | "python" | "c" | "cpp" | "java" | "sql";
     code: string;

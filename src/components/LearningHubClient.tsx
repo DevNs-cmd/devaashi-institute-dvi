@@ -135,7 +135,12 @@ export function LearningHubClient({
   }
 
   const currentIdx = HUB_TOPICS.findIndex((t) => t.id === activeTopic.id);
+  const prevTopic = currentIdx > 0 ? HUB_TOPICS[currentIdx - 1] : null;
   const nextTopic = HUB_TOPICS[(currentIdx + 1) % HUB_TOPICS.length];
+  const subjectChapters = Array.from(
+    new Set(HUB_TOPICS.filter((t) => t.subjectId === activeTopic.subjectId).map((t) => t.chapter))
+  );
+  const activeChapterIdx = subjectChapters.indexOf(activeTopic.chapter) + 1;
 
   function selectTopic(id: string) {
     setActiveTopicId(id);
@@ -308,7 +313,7 @@ export function LearningHubClient({
                       {activeTopic.level}
                     </span>
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F7F8FC] border border-[#E8E9F0] text-[#4B16A8]">
-                      {activeTopic.chapter}
+                      Chapter {activeChapterIdx} of {subjectChapters.length}: {activeTopic.chapter}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -481,12 +486,48 @@ export function LearningHubClient({
                 </button>
               </div>
 
+              {/* Common Mistakes to Avoid */}
+              {activeTopic.commonMistakes && activeTopic.commonMistakes.length > 0 && (
+                <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-5 space-y-2">
+                  <h3 className="text-sm font-bold text-[#202033] uppercase tracking-wider">
+                    Common Mistakes to Avoid
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#202033] list-disc list-inside">
+                    {activeTopic.commonMistakes.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {/* Mini Assignment */}
               <div className="rounded-2xl bg-[#321078] text-white p-6 space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#D8A52B]">
                   Mini Assignment
                 </span>
                 <p className="text-sm text-white/90 leading-relaxed">{activeTopic.miniAssignment}</p>
+              </div>
+
+              {/* Previous / Next Chapter Lesson Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E8E9F0]">
+                {prevTopic ? (
+                  <button
+                    type="button"
+                    onClick={() => selectTopic(prevTopic.id)}
+                    className="dvi-btn-outline px-4 py-2.5 text-xs"
+                  >
+                    ← Prev: {prevTopic.title}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <button
+                  type="button"
+                  onClick={() => selectTopic(nextTopic.id)}
+                  className="dvi-btn-primary px-5 py-2.5 text-xs inline-flex items-center gap-1.5"
+                >
+                  Next: {nextTopic.title} <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </>
         </div>

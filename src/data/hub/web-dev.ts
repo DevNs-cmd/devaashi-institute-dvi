@@ -18,7 +18,13 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
     ],
     explanation: [
       "HTML (HyperText Markup Language) defines the meaning and structure of web content. Tags wrap content to tell the browser whether something is a heading, paragraph, list, or link.",
-      "Every modern HTML5 document begins with <!DOCTYPE html> so browsers render in standards mode.",
+      "Every modern HTML5 document begins with <!DOCTYPE html> so browsers render in standards mode. Inside <html>, the <head> section holds metadata (charset, title, viewport), while <body> holds everything visible on screen.",
+      "Using semantic headings in logical order (<h1> once for the main title, <h2> for major sections, <h3> for subsections) helps both users and screen readers navigate effortlessly.",
+    ],
+    commonMistakes: [
+      "Using <h1> multiple times just to make text larger (use CSS font-size instead).",
+      "Forgetting the alt attribute on <img> tags, which hurts accessibility.",
+      "Leaving unclosed tags like <p> or <div> that break nested layouts.",
     ],
     terminology: [
       { term: "Element", definition: "Opening tag + content + closing tag (e.g., <p>Hello</p>)." },
