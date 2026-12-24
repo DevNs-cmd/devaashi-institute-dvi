@@ -5,28 +5,27 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
     id: "html-basics",
     subjectId: "web-dev",
     chapter: "HTML & HTML5",
-    title: "HTML Introduction & Document Structure",
-    intro: "HTML (HyperText Markup Language) is the standard markup language used to structure content on the web.",
+    title: "HTML Introduction, Elements, Headings & Links",
+    intro: "HTML (HyperText Markup Language) is the standard markup language used to structure every web page.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/html/html_intro.asp",
     objectives: [
-      "Understand what HTML is and how browsers render tags",
-      "Use <!DOCTYPE html>, <html>, <head>, and <body> correctly",
-      "Create headings, paragraphs, links, and images",
+      "Understand <!DOCTYPE html>, <html>, <head>, and <body>",
+      "Create headings (<h1>–<h6>), paragraphs (<p>), lists (<ul>, <ol>), and hyperlinks (<a>)",
+      "Embed accessible images with <img> and alt text",
     ],
     explanation: [
-      "Every web page starts with an HTML document. HTML uses paired tags (like <h1> and </h1>) or self-closing tags (like <img> and <br>) to tell the browser what each piece of content represents.",
-      "The <head> section holds metadata such as the page <title>, character encoding (<meta charset='UTF-8'>), and CSS links. The <body> section holds everything visible to the user.",
+      "Every web page starts with an HTML document. HTML uses paired tags (like <h1> and </h1>) or void tags (like <img> and <br>) to tell the browser what each piece of content represents.",
+      "The <head> section holds metadata such as <title>, <meta charset='UTF-8'>, and viewport settings for mobile responsiveness. The <body> section holds everything visible on screen.",
     ],
     terminology: [
       { term: "Element", definition: "An opening tag, its inner content, and a closing tag (e.g., <p>Hello</p>)." },
-      { term: "Attribute", definition: "Key-value pairs inside an opening tag that configure an element, such as href or src." },
-      { term: "DOM", definition: "The Document Object Model tree that the browser builds from your HTML." },
+      { term: "Attribute", definition: "Key-value pairs inside an opening tag such as href, src, alt, or id." },
+      { term: "Viewport Meta", definition: "<meta name='viewport' content='width=device-width, initial-scale=1.0'> for mobile scaling." },
     ],
     steps: [
-      "Declare <!DOCTYPE html> at line 1 so the browser uses modern HTML5 standards.",
-      "Add <html lang='en'>, <head> with <meta charset='UTF-8'> and <title>, and <body>.",
-      "Use <h1> to <h6> for headings, <p> for paragraphs, and <a> for hyperlinks.",
+      "Start every HTML5 file with <!DOCTYPE html>.",
+      "Include <meta charset='UTF-8'> and <title> inside <head>.",
+      "Use semantic headings in order (<h1> once per page, followed by <h2>, <h3>).",
     ],
     codeExample: {
       language: "html",
@@ -39,63 +38,68 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
 <body>
   <h1>Learn. Innovate. Lead.</h1>
   <p>Welcome to your first HTML5 web page at Dev Aashi Institute.</p>
-  <a href="https://www.w3schools.com/html/">Explore HTML Reference</a>
+  <ul>
+    <li>HTML5 &amp; CSS3</li>
+    <li>JavaScript &amp; React</li>
+    <li>Python &amp; Data Analytics</li>
+  </ul>
 </body>
 </html>`,
-      outputPreview: "Displays a large heading, a welcome paragraph, and a clickable hyperlink.",
+      outputPreview: "Displays a main heading, paragraph, and bulleted list of courses.",
     },
     exercises: [
-      "Add a second heading <h2>Course List</h2> and a <ul> unordered list with 3 courses.",
-      "Add an <img> tag with src and alt attributes.",
+      "Convert the <ul> unordered list into an <ol> ordered list.",
+      "Add an <a> link with target='_blank' and rel='noopener noreferrer'.",
     ],
     quiz: [
       {
         question: "Which tag defines the largest heading in HTML?",
         options: ["<head>", "<h6>", "<h1>", "<heading>"],
         correctIndex: 2,
-        explanation: "<h1> represents the highest-level (largest) heading, down to <h6>.",
+        explanation: "<h1> represents the highest-level heading, down to <h6>.",
       },
       {
-        question: "Which attribute specifies the destination URL of an <a> link?",
-        options: ["src", "href", "link", "url"],
+        question: "Which attribute provides fallback text when an image fails to load?",
+        options: ["title", "alt", "src", "caption"],
         correctIndex: 1,
-        explanation: "The href attribute holds the target URL for anchor (<a>) elements.",
+        explanation: "The alt attribute provides descriptive text for screen readers and broken images.",
       },
     ],
-    miniAssignment: "Build a clean 1-page Personal Bio HTML5 page with headings, paragraphs, a list of skills, and a link.",
+    miniAssignment: "Build a 1-page Personal Bio HTML5 page with headings, paragraphs, an ordered list of goals, and a link.",
     relatedTopicIds: ["html5-semantic-forms", "css-basics-box-model"],
   },
   {
     id: "html5-semantic-forms",
     subjectId: "web-dev",
     chapter: "HTML & HTML5",
-    title: "HTML5 Semantic Tags, Tables & Forms",
-    intro: "Structure accessible pages with semantic landmarks, organize tabular data, and collect user input with HTML5 forms.",
+    title: "HTML5 Semantic Landmarks, Tables & Forms",
+    intro: "Structure accessible pages with semantic tags, organize data in tables, and validate user input with HTML5 forms.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/html/html5_semantic_elements.asp",
     objectives: [
       "Use <header>, <nav>, <main>, <section>, <article>, and <footer>",
-      "Build structured tables with <table>, <thead>, <tbody>, <tr>, <th>, and <td>",
-      "Create validated forms using <form>, <label>, <input>, <select>, and <button>",
+      "Build structured tables with <thead>, <tbody>, <tr>, <th>, and <td>",
+      "Create validated forms with <label>, <input>, <select>, and <textarea>",
     ],
     explanation: [
-      "Semantic HTML tags describe the meaning of content to both browsers and assistive screen readers. Instead of wrapping everything in generic <div> elements, use <header>, <nav>, <main>, and <footer>.",
-      "HTML5 forms include built-in input types such as email, tel, date, number, and attributes like required and placeholder to validate user input before submission.",
+      "Semantic HTML tags describe the meaning of content to browsers and assistive screen readers. Use <nav> for navigation, <main> for primary content, <section> for thematic groups, and <footer> for page footers.",
+      "HTML5 form inputs support native types such as email, tel, date, number, and password along with validation attributes like required, min, max, and pattern.",
     ],
     terminology: [
-      { term: "Semantic Element", definition: "A tag whose name clearly communicates its role in the page layout." },
-      { term: "Form Validation", definition: "Browser-level checks (required, type='email', minlength) that verify user input." },
+      { term: "Semantic Element", definition: "A tag whose name clearly communicates its role in the page." },
+      { term: "Native Validation", definition: "Built-in browser checks triggered by required, type='email', or minlength." },
     ],
     steps: [
-      "Wrap your primary page content inside <main> and navigation links inside <nav>.",
-      "Pair every <input> with a <label for='...'> for accessibility.",
-      "Use <th> inside <thead> for table column headers.",
+      "Pair every <input> with a <label for='id'> for click-focus and accessibility.",
+      "Wrap table headers in <thead><tr><th>...</th></tr></thead>.",
+      "Use <button type='submit'> inside <form>.",
     ],
     codeExample: {
       language: "html",
       code: `<form>
   <label for="name">Student Name:</label><br />
   <input id="name" type="text" placeholder="Enter full name" required /><br /><br />
+  <label for="email">Email:</label><br />
+  <input id="email" type="email" placeholder="you@example.com" required /><br /><br />
   <label for="course">Select Course:</label><br />
   <select id="course">
     <option>HTML/CSS</option>
@@ -104,105 +108,104 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
   </select><br /><br />
   <button type="submit">Submit Enquiry</button>
 </form>`,
-      outputPreview: "Renders an accessible student enquiry form with text input, dropdown, and submit button.",
+      outputPreview: "Renders a validated student enquiry form with text, email, dropdown, and submit button.",
     },
     exercises: [
-      "Add an email input with type='email' and required.",
+      "Add a <textarea> for student remarks.",
       "Create a 3-column HTML table listing Course, Duration, and Fee.",
     ],
     quiz: [
       {
-        question: "Which HTML5 element is intended for site navigation links?",
+        question: "Which HTML5 element is intended for major navigation links?",
         options: ["<header>", "<nav>", "<menu>", "<aside>"],
         correctIndex: 1,
-        explanation: "<nav> defines a section of major navigation links.",
+        explanation: "<nav> represents a section of primary navigation links.",
       },
     ],
     miniAssignment: "Create an Admission Registration HTML page with a semantic layout, a fee table, and a validated form.",
-    relatedTopicIds: ["html-basics", "css-grid-rwd"],
+    relatedTopicIds: ["html-basics", "css-basics-box-model"],
   },
   {
     id: "css-basics-box-model",
     subjectId: "web-dev",
     chapter: "CSS & CSS3",
-    title: "CSS3 Selectors, Colors & The Box Model",
-    intro: "Style web pages with CSS3 selectors, typography, colors, margins, borders, and padding.",
+    title: "CSS3 Selectors, Colors, Typography & The Box Model",
+    intro: "Style web pages with CSS3 selectors, custom properties, typography, borders, padding, and margins.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/css/css_boxmodel.asp",
     objectives: [
-      "Target elements using tag, class (.card), and ID (#hero) selectors",
-      "Understand Content, Padding, Border, and Margin in the CSS Box Model",
-      "Apply box-sizing: border-box for predictable sizing",
+      "Use element, class (.card), ID (#hero), and pseudo-class (:hover) selectors",
+      "Master Content, Padding, Border, and Margin in the CSS Box Model",
+      "Apply box-sizing: border-box and CSS custom properties (--brand)",
     ],
     explanation: [
-      "CSS (Cascading Style Sheets) controls the visual presentation of HTML. Every HTML element is treated as a rectangular box consisting of four layers from inside out: Content, Padding, Border, and Margin.",
-      "Setting box-sizing: border-box ensures that padding and border are included inside an element's declared width and height, preventing unexpected layout overflow.",
+      "CSS (Cascading Style Sheets) controls layout, color, typography, and motion. Every HTML element renders as a box made of Content, Padding (inner space), Border, and Margin (outer space).",
+      "Setting box-sizing: border-box ensures padding and border are included inside an element's declared width and height.",
     ],
     terminology: [
-      { term: "Selector", definition: "The pattern used to pick which HTML elements a CSS rule applies to." },
-      { term: "Padding", definition: "Space between the element's content and its border." },
-      { term: "Margin", definition: "Outer space separating an element from neighboring elements." },
+      { term: "Specificity", definition: "The priority rule deciding which CSS selector wins (ID > Class > Element)." },
+      { term: "CSS Variable", definition: "Reusable value defined as --primary: #4B16A8; and used via var(--primary)." },
     ],
     steps: [
-      "Link an external stylesheet or write rules inside <style>.",
-      "Use class selectors (e.g., .btn) for reusable styles.",
-      "Set padding, border, border-radius, and margin cleanly.",
+      "Declare brand colors in :root using CSS variables.",
+      "Apply box-sizing: border-box globally.",
+      "Add transition: all 0.2s ease for smooth :hover micro-interactions.",
     ],
     codeExample: {
       language: "css",
-      code: `.dvi-box {
+      code: `:root { --purple: #4B16A8; --gold: #D8A52B; }
+.dvi-box {
   box-sizing: border-box;
-  width: 280px;
+  width: 300px;
   padding: 20px;
   margin: 16px auto;
-  border: 2px solid #4B16A8;
+  border: 2px solid var(--purple);
   border-radius: 12px;
   background-color: #F7F8FC;
-  color: #202033;
   font-family: sans-serif;
-}`,
-      outputPreview: "Creates a centered purple-bordered card with 20px inner padding and rounded corners.",
+  transition: transform 0.2s ease;
+}
+.dvi-box:hover { border-color: var(--gold); transform: translateY(-2px); }`,
+      outputPreview: "Creates a centered purple-bordered card with smooth hover elevation.",
     },
     exercises: [
-      "Add a :hover rule that changes border-color to #D8A52B.",
-      "Experiment with padding: 10px 24px (top/bottom vs left/right).",
+      "Add box-shadow: 0 8px 24px rgba(50,16,120,0.12) to .dvi-box.",
+      "Test different font-size and line-height values.",
     ],
     quiz: [
       {
-        question: "Which CSS property controls the space *inside* an element's border?",
+        question: "Which CSS property adds space *inside* an element's border?",
         options: ["margin", "padding", "gap", "outline"],
         correctIndex: 1,
-        explanation: "Padding creates space between content and border; margin creates space outside the border.",
+        explanation: "Padding is inner spacing between content and border.",
       },
     ],
-    miniAssignment: "Style a profile card using CSS3 variables, box-shadow, rounded corners, and hover transitions.",
-    relatedTopicIds: ["css-grid-rwd", "js-dom-events"],
+    miniAssignment: "Style a pricing card using CSS3 variables, box-shadow, rounded corners, and hover transitions.",
+    relatedTopicIds: ["css-grid-rwd", "js-fundamentals"],
   },
   {
     id: "css-grid-rwd",
     subjectId: "web-dev",
     chapter: "CSS3 & Responsive Design",
-    title: "Flexbox, CSS Grid & Responsive Web Design",
-    intro: "Build adaptive 1D and 2D layouts that look crisp on mobile phones, tablets, and desktops.",
+    title: "Flexbox, CSS Grid & Responsive Media Queries",
+    intro: "Build adaptive 1D and 2D layouts that look sharp on mobile phones, tablets, and desktop monitors.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/css/css_grid.asp",
     objectives: [
       "Align items in rows/columns with CSS Flexbox",
-      "Build responsive card grids with display: grid and repeat(auto-fit, minmax(...))",
-      "Write @media queries for screen breakpoints",
+      "Build fluid grids with display: grid and repeat(auto-fit, minmax(...))",
+      "Write mobile-first @media queries",
     ],
     explanation: [
-      "Flexbox (display: flex) excels at one-dimensional alignment — such as navigation bars, button groups, and centering content. CSS Grid (display: grid) handles two-dimensional page and card layouts.",
-      "Combining Grid's repeat(auto-fit, minmax(220px, 1fr)) with @media queries lets your website adapt automatically to any screen width.",
+      "Flexbox (display: flex) is ideal for one-dimensional rows or columns like navbars and button bars. CSS Grid (display: grid) gives two-dimensional control over rows and columns simultaneously.",
+      "Using repeat(auto-fit, minmax(220px, 1fr)) creates responsive card grids that wrap automatically without needing dozens of breakpoints.",
     ],
     terminology: [
-      { term: "fr unit", definition: "A fractional unit representing a share of available space in a CSS Grid." },
-      { term: "Media Query", definition: "A CSS rule (@media) that applies styles based on viewport width." },
+      { term: "fr unit", definition: "A fractional unit representing a share of available space inside a CSS Grid." },
+      { term: "Media Query", definition: "A conditional CSS block (@media (min-width: 768px)) for responsive breakpoints." },
     ],
     steps: [
-      "Use display: flex; justify-content: space-between; align-items: center for navbars.",
+      "Use display: flex; justify-content: space-between; align-items: center for headers.",
       "Use display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px for cards.",
-      "Add @media (max-width: 640px) for mobile-specific overrides.",
+      "Test layouts at 375px (mobile) and 1280px (desktop).",
     ],
     codeExample: {
       language: "css",
@@ -218,18 +221,18 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
   border-radius: 12px;
   padding: 20px;
 }`,
-      outputPreview: "Displays a responsive grid of cards that automatically wraps on smaller screens.",
+      outputPreview: "Displays a responsive multi-column card grid that stacks on narrow screens.",
     },
     exercises: [
-      "Build a 3-button navbar using display: flex and gap: 12px.",
-      "Change minmax(220px, 1fr) to minmax(280px, 1fr) and test resizing.",
+      "Build a 3-link navbar using display: flex and gap: 16px.",
+      "Add a @media (max-width: 640px) rule that reduces card padding to 12px.",
     ],
     quiz: [
       {
         question: "Which CSS property controls spacing between Grid or Flex items?",
         options: ["spacing", "gap", "padding", "float"],
         correctIndex: 1,
-        explanation: "The gap property sets the row and column gutters between Flex or Grid children.",
+        explanation: "The gap property sets gutters between Flex and Grid items.",
       },
     ],
     miniAssignment: "Create a responsive 4-card Course Pricing section that stacks into 1 column on mobile.",
@@ -239,27 +242,26 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
     id: "js-fundamentals",
     subjectId: "web-dev",
     chapter: "JavaScript",
-    title: "JavaScript Variables, Functions & Arrays",
-    intro: "Learn the core building blocks of JavaScript: let/const variables, data types, functions, and array methods.",
+    title: "JavaScript Variables, Functions, Objects & Arrays",
+    intro: "Master core ES6+ JavaScript: let/const, data types, arrow functions, objects, and array methods.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/js/",
     objectives: [
       "Declare variables with const and let",
       "Write reusable functions and arrow functions",
-      "Transform lists with .map() and .filter()",
+      "Process data using .map(), .filter(), and .reduce()",
     ],
     explanation: [
-      "JavaScript is the programming language of the web. Modern ES6+ JavaScript uses const for values that won't be reassigned and let for variables that change.",
-      "Arrays store ordered collections of items, and built-in methods like .push(), .filter(), and .map() let you process data cleanly without verbose loops.",
+      "JavaScript powers interactive behavior in the browser and on servers (Node.js). Modern JS uses const for bindings that don't reassign and let for mutable counters or state.",
+      "Higher-order array methods like .filter(), .map(), and .reduce() let you transform arrays cleanly without mutating the original data.",
     ],
     terminology: [
-      { term: "const / let", definition: "Block-scoped variable declarations in modern JavaScript." },
-      { term: "Arrow Function", definition: "Concise function syntax: const add = (a, b) => a + b." },
+      { term: "Arrow Function", definition: "Compact function syntax: const double = x => x * 2;" },
+      { term: "Destructuring", definition: "Unpacking object/array values: const { title, fee } = course;" },
     ],
     steps: [
-      "Use const by default, and let only when reassignment is needed.",
-      "Group reusable logic into named or arrow functions.",
-      "Use template literals (`Hello ${name}`) for clean string formatting.",
+      "Use const by default, let only when a variable changes.",
+      "Use template literals (`Hello ${name}`) for string interpolation.",
+      "Chain .filter() and .map() for clean data pipelines.",
     ],
     codeExample: {
       language: "javascript",
@@ -270,48 +272,50 @@ export const WEB_DEV_TOPICS: HubTopic[] = [
 ];
 
 const affordable = courses.filter(c => c.fee <= 3500);
-console.log("Courses under ₹3500:", affordable.map(c => c.name));`,
-      outputPreview: "Logs: Courses under ₹3500: ['MS Office', 'HTML/CSS']",
+const total = courses.reduce((sum, c) => sum + c.fee, 0);
+console.log("Affordable:", affordable.map(c => c.name));
+console.log("Total Fee:", total);`,
+      outputPreview: "Affordable: ['MS Office', 'HTML/CSS'] | Total Fee: 11100",
     },
     exercises: [
-      "Write an arrow function calculateDiscount(fee, pct) that returns the discounted fee.",
-      "Use .reduce() to compute the total fee of all courses.",
+      "Write a function applyDiscount(fee, pct) returning the discounted price.",
+      "Use destructuring to extract name and fee from the first course.",
     ],
     quiz: [
       {
-        question: "Which keyword declares a block-scoped variable that cannot be reassigned?",
-        options: ["var", "let", "const", "static"],
-        correctIndex: 2,
-        explanation: "const creates a block-scoped binding that cannot be reassigned.",
+        question: "Which array method returns a new array containing only elements that pass a condition?",
+        options: [".map()", ".filter()", ".forEach()", ".push()"],
+        correctIndex: 1,
+        explanation: ".filter() creates a new array with all elements passing the predicate function.",
       },
     ],
-    miniAssignment: "Write a JavaScript script that filters a list of student scores >= 50 and prints their average.",
-    relatedTopicIds: ["js-dom-events", "web-website-project"],
+    miniAssignment: "Write a JavaScript script that filters student scores >= 50 and computes the class average.",
+    relatedTopicIds: ["js-dom-events", "react-fundamentals"],
   },
   {
     id: "js-dom-events",
     subjectId: "web-dev",
     chapter: "JavaScript & DOM",
-    title: "DOM Manipulation, Events & Form Validation",
-    intro: "Make web pages interactive by selecting HTML elements, listening to user events, and validating forms.",
+    title: "DOM Manipulation, Events, Validation & Async Fetch",
+    intro: "Update pages dynamically, handle user events, validate forms, and fetch JSON data from APIs.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/js/js_htmldom.asp",
     objectives: [
-      "Select elements using document.querySelector",
-      "Handle click, input, and submit events with addEventListener",
-      "Prevent invalid form submissions with event.preventDefault()",
+      "Select elements with document.querySelector and querySelectorAll",
+      "Attach event listeners with addEventListener",
+      "Use async / await with fetch() to load API data",
     ],
     explanation: [
-      "The Document Object Model (DOM) represents every HTML element as a JavaScript object. Using document.querySelector(), you can read input values, change textContent, toggle CSS classes, and create elements dynamically.",
+      "The DOM (Document Object Model) exposes HTML elements as live JavaScript objects. You can read inputs, update textContent, toggle classes, and listen for clicks or form submissions.",
+      "With async/await and fetch(), JavaScript can request JSON data from backend APIs without reloading the page.",
     ],
     terminology: [
-      { term: "Event Listener", definition: "A function registered to run when a user interacts with an element." },
-      { term: "event.preventDefault()", definition: "Stops the browser's default action (such as reloading on form submit)." },
+      { term: "Event Listener", definition: "A callback invoked when a user clicks, types, or submits a form." },
+      { term: "async / await", definition: "Clean syntax for working with asynchronous Promises such as fetch()." },
     ],
     steps: [
-      "Select target elements with document.querySelector('#id').",
-      "Attach an event listener with element.addEventListener('click', handler).",
-      "Update element.textContent or element.style safely.",
+      "Select elements using document.querySelector('#id').",
+      "Call event.preventDefault() inside form submit handlers.",
+      "Wrap fetch() calls in try/catch blocks to handle network errors gracefully.",
     ],
     codeExample: {
       language: "javascript",
@@ -320,39 +324,116 @@ const output = document.querySelector("#output");
 
 btn.addEventListener("click", () => {
   output.textContent = "Welcome to Dev Aashi Learning Hub!";
-});`,
-      outputPreview: "Clicking the button updates the output paragraph immediately.",
+});
+
+async function loadCourseCount() {
+  const res = await fetch("/api/courses");
+  const data = await res.json();
+  console.log("Courses loaded:", data.courses.length);
+}`,
+      outputPreview: "Clicking the button updates #output text; loadCourseCount() fetches live courses JSON.",
     },
     exercises: [
-      "Build a click counter that increments a number on each button press.",
-      "Validate that a name input has at least 3 characters before submitting.",
+      "Build a click counter that increments on every click.",
+      "Validate that a phone input has at least 10 digits before submitting.",
     ],
     quiz: [
       {
-        question: "Which method stops a form from reloading the page when submitted?",
-        options: ["event.stop()", "event.preventDefault()", "form.cancel()", "return null"],
-        correctIndex: 1,
-        explanation: "event.preventDefault() cancels the default form submission behavior.",
+        question: "Which keyword pauses an async function until a Promise resolves?",
+        options: ["pause", "wait", "await", "yield"],
+        correctIndex: 2,
+        explanation: "await pauses execution inside an async function until the Promise settles.",
       },
     ],
-    miniAssignment: "Create an interactive Admission Fee Estimator that sums selected course fees dynamically.",
-    relatedTopicIds: ["js-fundamentals", "web-website-project"],
+    miniAssignment: "Create an interactive Admission Fee Estimator that sums selected course checkboxes in real time.",
+    relatedTopicIds: ["js-fundamentals", "react-fundamentals"],
+  },
+  {
+    id: "react-fundamentals",
+    subjectId: "web-dev",
+    chapter: "React",
+    title: "React Components, JSX, Props & Hooks (useState, useEffect)",
+    intro: "Build modern component-based user interfaces with React JSX, props, state, and lifecycle effects.",
+    access: "public",
+    objectives: [
+      "Write functional React components returning JSX",
+      "Pass dynamic data into components using props",
+      "Manage interactive state with useState and side effects with useEffect",
+    ],
+    explanation: [
+      "React is a declarative JavaScript library for building user interfaces out of reusable components. Instead of manually mutating DOM nodes, you describe what the UI should look like for a given state.",
+      "JSX lets you write HTML-like syntax directly inside JavaScript functions. Hooks like useState() store component state, and useEffect() synchronizes with external APIs or browser events.",
+    ],
+    terminology: [
+      { term: "JSX", definition: "JavaScript XML — syntax extension allowing HTML-like markup inside JS/TS." },
+      { term: "Props", definition: "Read-only inputs passed from a parent component to a child component." },
+      { term: "useState", definition: "A React Hook returning [value, setValue] to trigger re-renders on update." },
+    ],
+    steps: [
+      "Name React components in PascalCase (e.g., CourseCard).",
+      "Always provide a unique key prop when rendering lists with .map().",
+      "Update state immutably using setter functions like setCount(c => c + 1).",
+    ],
+    codeExample: {
+      language: "javascript",
+      code: `// React Functional Component with useState
+import { useState } from "react";
+
+export function CourseCounter({ title }) {
+  const [enrolled, setEnrolled] = useState(0);
+
+  return (
+    <div className="card">
+      <h3>{title}</h3>
+      <p>Enrolled Students: {enrolled}</p>
+      <button onClick={() => setEnrolled(e => e + 1)}>
+        Add Student
+      </button>
+    </div>
+  );
+}`,
+      outputPreview: "Renders a CourseCounter card that increments Enrolled Students on each button click.",
+    },
+    exercises: [
+      "Add a Reset button that calls setEnrolled(0).",
+      "Render a list of 3 CourseCounter components using courses.map().",
+    ],
+    quiz: [
+      {
+        question: "Which React Hook is used to manage local state inside a functional component?",
+        options: ["useEffect", "useState", "useRef", "useMemo"],
+        correctIndex: 1,
+        explanation: "useState declares a state variable and its updater function.",
+      },
+      {
+        question: "Why should every item rendered via .map() in React have a key prop?",
+        options: [
+          "For CSS styling",
+          "So React can efficiently track which items changed, added, or removed",
+          "To sort items alphabetically",
+          "To make props mutable",
+        ],
+        correctIndex: 1,
+        explanation: "Keys give elements a stable identity during React's reconciliation.",
+      },
+    ],
+    miniAssignment: "Design a React TodoList component with an input field, Add button, and Delete button per item.",
+    relatedTopicIds: ["js-dom-events", "web-website-project"],
   },
   {
     id: "web-website-project",
     subjectId: "web-dev",
     chapter: "Website Projects",
-    title: "Capstone: Building a Responsive Multi-Section Website",
-    intro: "Combine HTML5, CSS Grid, Flexbox, and JavaScript DOM interactivity into a complete responsive website.",
+    title: "Capstone: Responsive Multi-Section Website Project",
+    intro: "Combine HTML5, CSS Grid, Flexbox, and JavaScript interactivity into a complete responsive website.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/howto/howto_website_create_portfolio.asp",
     objectives: [
       "Structure a sticky header, hero section, course grid, and footer",
       "Ensure mobile responsiveness across breakpoints",
-      "Add interactive JavaScript filtering or modal previews",
+      "Add interactive JavaScript filtering",
     ],
     explanation: [
-      "Real websites combine semantic HTML5 structure, consistent CSS design tokens (colors, spacing, typography), responsive Grid/Flexbox layouts, and clean JavaScript interactions.",
+      "Production websites combine semantic HTML5 structure, consistent CSS design tokens (colors, spacing, typography), responsive Grid/Flexbox layouts, and clean JavaScript interactions.",
     ],
     terminology: [
       { term: "Design Token", definition: "Reusable CSS custom properties (--primary: #4B16A8) for consistent branding." },
@@ -367,13 +448,13 @@ btn.addEventListener("click", () => {
     ],
     quiz: [
       {
-        question: "Where are reusable CSS custom properties (variables) typically declared?",
+        question: "Where are global CSS custom properties typically declared?",
         options: [":root", "<body>", "<head>", ".container"],
         correctIndex: 0,
         explanation: ":root targets the document root so CSS variables are globally available.",
       },
     ],
     miniAssignment: "Build and download a complete responsive Institute Landing Page in the Coding Playground.",
-    relatedTopicIds: ["html-basics", "css-grid-rwd"],
+    relatedTopicIds: ["html-basics", "react-fundamentals"],
   },
 ];

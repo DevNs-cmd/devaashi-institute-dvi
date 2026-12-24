@@ -96,12 +96,12 @@ export default function HomePage() {
   ];
 
   const hubPreview = [
-    { name: "HTML & CSS", desc: "Semantic structure, Flexbox & CSS Grid", icon: Code2, href: "/learning-hub?subject=web-dev" },
-    { name: "JavaScript", desc: "DOM manipulation, events & forms", icon: Terminal, href: "/learning-hub?topic=js-dom-events" },
-    { name: "Python", desc: "Logic, data structures & OOP", icon: Cpu, href: "/learning-hub?topic=python-basics" },
-    { name: "SQL & Oracle", desc: "Tables, queries, joins & schemas", icon: Database, href: "/learning-hub?subject=database" },
-    { name: "Excel & Analytics", desc: "Formulas, Pivot Tables & Pandas", icon: FileSpreadsheet, href: "/learning-hub?subject=data-analytics" },
-    { name: "C, C++ & Java", desc: "Core programming & OOP foundations", icon: Layers, href: "/learning-hub?subject=programming" },
+    { name: "HTML, CSS & React", desc: "Semantic structure, CSS Grid & React Hooks", icon: Code2, href: "/learning-hub?subject=web-dev" },
+    { name: "JavaScript", desc: "DOM manipulation, events, forms & async fetch", icon: Terminal, href: "/learning-hub?topic=js-dom-events" },
+    { name: "Python, NumPy & TensorFlow", desc: "Core Python, arrays, Pandas & neural networks", icon: Cpu, href: "/learning-hub?topic=python-basics" },
+    { name: "SQL & Oracle", desc: "Tables, queries, joins, views & schemas", icon: Database, href: "/learning-hub?subject=database" },
+    { name: "Excel & Data Analytics", desc: "Formulas, Pivot Tables, NumPy & Power BI", icon: FileSpreadsheet, href: "/learning-hub?subject=data-analytics" },
+    { name: "C, C++ & Java", desc: "Pointers, STL, OOP & core programming", icon: Layers, href: "/learning-hub?subject=programming" },
   ];
 
   const campusPhotos = [

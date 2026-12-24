@@ -48,7 +48,6 @@ export const OFFICE_ACCOUNTING_GRAPHICS_TOPICS: HubTopic[] = [
     title: "Excel Formulas, VLOOKUP & Pivot Tables",
     intro: "Turn raw spreadsheets into executive summaries with IF, VLOOKUP/XLOOKUP, and Pivot Tables.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/excel/",
     objectives: [
       "Lock cell ranges using absolute references ($A$2:$D$100)",
       "Use IF, SUMIF, COUNTIF, and VLOOKUP/XLOOKUP",

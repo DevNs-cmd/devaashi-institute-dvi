@@ -6,9 +6,7 @@ import {
   Bookmark,
   CheckCircle2,
   ChevronRight,
-  ExternalLink,
   HelpCircle,
-  Lock,
   Menu,
   X,
 } from "lucide-react";
@@ -224,9 +222,6 @@ export function LearningHubClient({
                         >
                           <span className="truncate">{topic.title}</span>
                           <span className="flex items-center gap-1 shrink-0">
-                            {topic.access === "enrolled" && !isLoggedIn && (
-                              <Lock className="w-3 h-3 opacity-70" />
-                            )}
                             {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                           </span>
                         </button>
@@ -241,20 +236,7 @@ export function LearningHubClient({
 
         {/* MAIN CONTENT */}
         <div className="lg:col-span-6 space-y-8">
-          {/* Access Gate temporarily disabled while login is commented out */}
-          {false && activeTopic.access === "enrolled" && !isLoggedIn ? (
-            <div className="dvi-card p-8 text-center space-y-4">
-              <Lock className="w-10 h-10 text-[#4B16A8] mx-auto" />
-              <h2 className="text-2xl font-extrabold text-[#202033]">{activeTopic.title}</h2>
-              <p className="text-sm text-[#697386] max-w-md mx-auto">
-                This lesson is part of our enrolled-student Learning Hub curriculum. Sign in with your student account to access full notes, code examples, and quizzes.
-              </p>
-              <Link href="/login" className="dvi-btn-primary px-6 py-3 text-sm inline-block">
-                Student Login
-              </Link>
-            </div>
-          ) : (
-            <>
+          <>
               {/* Title & Actions */}
               <div className="space-y-4 border-b border-[#E8E9F0] pb-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -294,17 +276,6 @@ export function LearningHubClient({
 
                 <h2 className="text-3xl font-extrabold text-[#202033]">{activeTopic.title}</h2>
                 <p className="text-base text-[#697386] leading-relaxed">{activeTopic.intro}</p>
-
-                {activeTopic.w3schoolsUrl && (
-                  <a
-                    href={activeTopic.w3schoolsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B16A8] hover:underline"
-                  >
-                    Official W3Schools Reference <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
               </div>
 
               {/* Learning Objectives */}
@@ -451,7 +422,6 @@ export function LearningHubClient({
                 <p className="text-sm text-white/90 leading-relaxed">{activeTopic.miniAssignment}</p>
               </div>
             </>
-          )}
         </div>
 
         {/* RIGHT SIDEBAR: TOC, Progress, Next Lesson, Related */}

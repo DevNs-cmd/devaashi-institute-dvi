@@ -8,24 +8,23 @@ export const DATABASE_ANALYTICS_TOPICS: HubTopic[] = [
     title: "SQL Tables, Queries & Joins",
     intro: "Query relational databases confidently using CREATE TABLE, SELECT, WHERE, GROUP BY, and JOINs.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/sql/",
     objectives: [
-      "Create relational tables with PRIMARY KEY and FOREIGN KEY",
+      "Create normalized tables with PRIMARY KEY and FOREIGN KEY",
       "Filter and aggregate records with WHERE, GROUP BY, and HAVING",
       "Combine tables using INNER JOIN and LEFT JOIN",
     ],
     explanation: [
-      "SQL (Structured Query Language) is the standard language for Oracle SQL, MySQL, PostgreSQL, and SQLite. Data is organized into normalized tables linked by keys.",
-      "INNER JOIN returns rows that match in both tables, while LEFT JOIN keeps all rows from the left table even when there is no matching row on the right.",
+      "SQL (Structured Query Language) is the universal standard across Oracle SQL, MySQL, PostgreSQL, and SQLite. Relational databases organize data into tables linked by keys.",
+      "INNER JOIN returns rows matching in both tables, while LEFT JOIN keeps all rows from the left table even when no match exists on the right.",
     ],
     terminology: [
       { term: "Primary Key", definition: "A column that uniquely identifies each row in a table." },
       { term: "Foreign Key", definition: "A column referencing the Primary Key of another table." },
     ],
     steps: [
-      "Define tables with CREATE TABLE and appropriate data types.",
+      "Define tables with CREATE TABLE and constraints.",
       "Insert records with INSERT INTO.",
-      "Query across related tables using JOIN ... ON.",
+      "Join related tables using JOIN ... ON.",
     ],
     codeExample: {
       language: "sql",
@@ -59,18 +58,17 @@ INNER JOIN enrollments e ON s.id = e.student_id;`,
     id: "sql-subqueries-views",
     subjectId: "database",
     chapter: "Oracle SQL & MySQL",
-    title: "SQL Aggregations, Subqueries & Views",
-    intro: "Write nested subqueries, aggregate KPIs (COUNT, SUM, AVG), and reusable database Views.",
+    title: "SQL Aggregations, Subqueries, Views & Transactions",
+    intro: "Write nested subqueries, aggregate KPIs (COUNT, SUM, AVG), reusable Views, and ACID transactions.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_view.asp",
     objectives: [
       "Use aggregate functions SUM, AVG, MIN, MAX, and COUNT",
       "Write scalar and IN subqueries inside WHERE clauses",
-      "Save complex queries as reusable VIEWs",
+      "Create VIEWs and understand COMMIT / ROLLBACK transactions",
     ],
     explanation: [
-      "Aggregate functions summarize multiple rows into single business metrics. Combining GROUP BY with HAVING lets you find top-performing categories or high-value customers.",
-      "A View is a virtual table based on a SELECT query — ideal for giving analysts clean, pre-joined reporting tables.",
+      "Aggregate functions summarize rows into KPIs. A View is a saved virtual table backed by a SELECT query, ideal for clean reporting.",
+      "Transactions (BEGIN, COMMIT, ROLLBACK) guarantee that multi-step database updates either succeed completely or roll back cleanly.",
     ],
     terminology: [
       { term: "Subquery", definition: "A SELECT query nested inside another SQL statement." },
@@ -79,7 +77,7 @@ INNER JOIN enrollments e ON s.id = e.student_id;`,
     steps: [
       "Use COUNT(*) and SUM(amount) with GROUP BY.",
       "Wrap a nested SELECT inside parentheses for subqueries.",
-      "Use CREATE VIEW view_name AS SELECT ... to save a report.",
+      "Use CREATE VIEW view_name AS SELECT ... to save reports.",
     ],
     codeExample: {
       language: "sql",
@@ -98,40 +96,90 @@ HAVING SUM(amount) > 4000;`,
     ],
     quiz: [
       {
-        question: "Which SQL keyword creates a reusable virtual table?",
-        options: ["CREATE TABLE", "CREATE VIEW", "CREATE INDEX", "CREATE ALIAS"],
+        question: "Which SQL command permanently saves changes made in a transaction?",
+        options: ["SAVE", "COMMIT", "ROLLBACK", "GRANT"],
         correctIndex: 1,
-        explanation: "CREATE VIEW defines a virtual table backed by a SELECT query.",
+        explanation: "COMMIT persists all changes in the current transaction; ROLLBACK undoes them.",
       },
     ],
-    miniAssignment: "Build a Student Marks SQL database and write a query finding students scoring above the class average.",
+    miniAssignment: "Build a Student Marks SQL database and query students scoring above the class average.",
     relatedTopicIds: ["sql-queries-joins", "data-analytics-pandas"],
+  },
+  {
+    id: "numpy-fundamentals",
+    subjectId: "data-analytics",
+    chapter: "NumPy",
+    title: "NumPy Arrays, Indexing, Vectorization & Statistics",
+    intro: "Perform fast numerical computing in Python with NumPy N-dimensional arrays, slicing, and broadcasting.",
+    access: "public",
+    objectives: [
+      "Create 1D and 2D arrays with np.array(), np.zeros(), np.arange(), and np.linspace()",
+      "Inspect array shape, dtype, and ndim",
+      "Apply vectorized math, broadcasting, and statistics (mean, std, sum)",
+    ],
+    explanation: [
+      "NumPy (Numerical Python) is the foundation of Python data science, Pandas, and TensorFlow. Unlike Python lists, NumPy ndarrays store homogeneous data in contiguous memory, making math operations 10x–100x faster.",
+      "Vectorization lets you add, multiply, or filter entire arrays in a single expression (e.g., scores * 1.1) without writing slow Python for-loops.",
+    ],
+    terminology: [
+      { term: "ndarray", definition: "NumPy's N-dimensional homogeneous array object." },
+      { term: "Broadcasting", definition: "NumPy's rule for performing element-wise operations between arrays of different shapes." },
+    ],
+    steps: [
+      "Import NumPy using the standard alias: import numpy as np.",
+      "Check dimensions with arr.shape and arr.dtype.",
+      "Use boolean masks like arr[arr >= 75] for fast filtering.",
+    ],
+    codeExample: {
+      language: "python",
+      code: `# Vectorized statistics (NumPy-style & pure Python compatible)
+scores = [72, 85, 91, 64, 88]
+# With NumPy: arr = np.array(scores); print(arr.mean(), arr.max())
+mean_score = sum(scores) / len(scores)
+curved = [min(100, s + 5) for s in scores]
+print("Original:", scores)
+print("Mean:", mean_score, "| Curved (+5):", curved)`,
+      outputPreview: "Original: [72, 85, 91, 64, 88]\nMean: 80.0 | Curved (+5): [77, 90, 96, 69, 93]",
+    },
+    exercises: [
+      "Given a 2D matrix of 3 students × 3 subjects, compute row-wise averages (axis=1).",
+      "Create an array of even numbers from 2 to 20 using np.arange(2, 21, 2).",
+    ],
+    quiz: [
+      {
+        question: "Which NumPy attribute returns the dimensions (rows, columns) of an array?",
+        options: ["arr.size", "arr.shape", "arr.len", "arr.type"],
+        correctIndex: 1,
+        explanation: "arr.shape returns a tuple representing the size along each dimension.",
+      },
+    ],
+    miniAssignment: "Write a NumPy script that normalizes a dataset of marks between 0 and 1 using (x - min) / (max - min).",
+    relatedTopicIds: ["data-analytics-pandas", "tensorflow-deep-learning"],
   },
   {
     id: "data-analytics-pandas",
     subjectId: "data-analytics",
-    chapter: "Python, Pandas & NumPy",
-    title: "Data Cleaning & Analysis with Pandas & NumPy",
-    intro: "Clean raw datasets and compute grouped insights using Python, NumPy arrays, and Pandas DataFrames.",
+    chapter: "Pandas & Data Cleaning",
+    title: "Pandas Series, DataFrames, Cleaning & GroupBy",
+    intro: "Clean raw CSV/Excel datasets and compute grouped insights using Pandas DataFrames.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/python/pandas/default.asp",
     objectives: [
-      "Load CSV/Excel tables with pandas.read_csv()",
-      "Detect and handle missing values and duplicates",
-      "Summarize metrics with groupby()",
+      "Load CSV/Excel tables with pd.read_csv()",
+      "Detect and handle missing values (isna, fillna, dropna) and duplicates",
+      "Filter rows and summarize KPIs with groupby()",
     ],
     explanation: [
-      "Data cleaning is the most critical phase of Data Analytics. Pandas DataFrames provide labeled rows and columns built on high-speed NumPy arrays.",
-      "Using df.isna().sum(), df.fillna(), df.drop_duplicates(), and df.groupby(), analysts transform messy raw spreadsheets into reliable business summaries.",
+      "Pandas provides two core structures: Series (1D labeled column) and DataFrame (2D labeled table). Together with NumPy, Pandas handles data cleaning, merging, reshaping, and aggregation.",
+      "Using df.isna().sum(), df.fillna(), df.drop_duplicates(), and df.groupby(), analysts turn messy raw spreadsheets into reliable business summaries.",
     ],
     terminology: [
-      { term: "DataFrame", definition: "A 2D labeled tabular data structure in Pandas." },
-      { term: "NumPy Array", definition: "A fast, homogeneous multi-dimensional numerical array in Python." },
+      { term: "DataFrame", definition: "A 2D labeled tabular data structure in Pandas with heterogeneous columns." },
+      { term: "GroupBy", definition: "Split-apply-combine operation to aggregate metrics per category." },
     ],
     steps: [
-      "Inspect your dataset with df.head(), df.info(), and df.describe().",
-      "Clean missing values and standardize text casing/dates.",
-      "Aggregate by category using groupby().",
+      "Inspect datasets with df.head(), df.info(), and df.describe().",
+      "Clean missing values and standardize date/string columns.",
+      "Aggregate metrics using df.groupby('category')['sales'].sum().",
     ],
     codeExample: {
       language: "python",
@@ -159,16 +207,77 @@ print("Department Totals:", totals)`,
       },
     ],
     miniAssignment: "Write a Python script that cleans a list of messy sales records (removing None values) and prints total revenue.",
-    relatedTopicIds: ["data-analytics-viz", "sql-queries-joins"],
+    relatedTopicIds: ["numpy-fundamentals", "tensorflow-deep-learning"],
+  },
+  {
+    id: "tensorflow-deep-learning",
+    subjectId: "data-analytics",
+    chapter: "TensorFlow & AI",
+    title: "TensorFlow Tensors, Keras Sequential Models & Training",
+    intro: "Understand how TensorFlow & Keras build, compile, train, and evaluate neural networks on tensors.",
+    access: "public",
+    objectives: [
+      "Understand Tensors (scalars, vectors, matrices) and tf.constant / tf.Variable",
+      "Build a neural network with tf.keras.Sequential and Dense layers",
+      "Configure optimizer, loss function, and metrics in model.compile() and model.fit()",
+    ],
+    explanation: [
+      "TensorFlow is an end-to-end open-source machine learning platform. At its core are Tensors — multi-dimensional arrays similar to NumPy arrays that can run on CPUs, GPUs, and TPUs.",
+      "Using TensorFlow's high-level Keras API (tf.keras), you stack layers inside a Sequential model, compile it with an optimizer (like 'adam') and loss function, and train it with model.fit(X_train, y_train, epochs=10).",
+    ],
+    terminology: [
+      { term: "Tensor", definition: "A generalized N-dimensional array used as the fundamental data unit in TensorFlow." },
+      { term: "Epoch", definition: "One complete pass of the entire training dataset through the neural network." },
+      { term: "Activation Function", definition: "Non-linear function (such as ReLU or Softmax) applied to a neuron's output." },
+    ],
+    steps: [
+      "Prepare and normalize input features (NumPy arrays) and split into train/test sets.",
+      "Define layers with tf.keras.Sequential([Dense(64, activation='relu'), Dense(1)]).",
+      "Compile with optimizer='adam', train with model.fit(), and evaluate on unseen test data.",
+    ],
+    codeExample: {
+      language: "python",
+      code: `# TensorFlow / Keras Neural Network Blueprint
+# import tensorflow as tf
+# model = tf.keras.Sequential([
+#     tf.keras.layers.Dense(16, activation="relu", input_shape=(4,)),
+#     tf.keras.layers.Dense(8, activation="relu"),
+#     tf.keras.layers.Dense(1, activation="sigmoid")
+# ])
+# model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+# model.fit(X_train, y_train, epochs=10, batch_size=32)
+
+# Simple single-neuron forward pass demonstration in pure Python:
+inputs = [0.8, 0.5, 0.9]
+weights = [0.4, 0.3, 0.6]
+bias = 0.1
+z = sum(x * w for x, w in zip(inputs, weights)) + bias
+output = max(0.0, z)  # ReLU activation
+print(f"Weighted Sum (z): {z:.2f} | ReLU Output: {output:.2f}")`,
+      outputPreview: "Weighted Sum (z): 1.11 | ReLU Output: 1.11",
+    },
+    exercises: [
+      "Change one input to -2.0 and observe how ReLU clamps negative outputs to 0.",
+      "List the 3 steps of the Keras workflow: Build -> Compile -> Fit.",
+    ],
+    quiz: [
+      {
+        question: "In TensorFlow/Keras, which method configures the optimizer, loss, and metrics?",
+        options: ["model.fit()", "model.compile()", "model.predict()", "model.evaluate()"],
+        correctIndex: 1,
+        explanation: "model.compile() sets the optimizer, loss function, and evaluation metrics before training.",
+      },
+    ],
+    miniAssignment: "Trace a 2-input neuron with weights [0.5, -0.3], bias 0.2, and ReLU activation for inputs [1.0, 2.0].",
+    relatedTopicIds: ["numpy-fundamentals", "data-analytics-viz"],
   },
   {
     id: "data-analytics-viz",
     subjectId: "data-analytics",
     chapter: "Data Visualization & Power BI",
     title: "Data Visualization: Matplotlib, Seaborn & Power BI",
-    intro: "Choose the right chart for every business question and build executive dashboards.",
+    intro: "Choose the right chart for every business question and build interactive executive dashboards.",
     access: "public",
-    w3schoolsUrl: "https://www.w3schools.com/python/matplotlib_intro.asp",
     objectives: [
       "Select Bar, Line, Scatter, and Histogram charts appropriately",
       "Label axes, titles, and legends clearly",
@@ -179,12 +288,12 @@ print("Department Totals:", totals)`,
       "In Power BI, connecting clean tables through relationships lets you build interactive executive dashboards with KPI cards and slicers.",
     ],
     terminology: [
-      { term: "KPI Card", definition: "A focused visual displaying a single key metric such as Total Revenue or Growth %." },
+      { term: "KPI Card", definition: "A focused visual displaying a single key metric such as Total Revenue." },
       { term: "Slicer", definition: "An on-canvas filter allowing users to slice dashboard charts by date or category." },
     ],
     steps: [
       "Define the business question before picking a chart type.",
-      "Keep colors consistent and avoid 3D or cluttered pie charts.",
+      "Keep colors consistent and avoid cluttered 3D charts.",
       "Verify totals against source SQL/Excel tables.",
     ],
     exercises: [
