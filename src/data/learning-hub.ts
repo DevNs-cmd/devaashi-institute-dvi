@@ -3,6 +3,11 @@ import { PROGRAMMING_TOPICS } from "./hub/programming";
 import { DATABASE_ANALYTICS_TOPICS } from "./hub/database-analytics";
 import { OFFICE_ACCOUNTING_GRAPHICS_TOPICS } from "./hub/office-accounting-graphics";
 
+export type TutorialLevel =
+  | "Level 1: Beginner"
+  | "Level 2: Intermediate"
+  | "Level 3: Advanced";
+
 export interface HubQuizQuestion {
   question: string;
   options: string[];
@@ -13,11 +18,12 @@ export interface HubQuizQuestion {
 export interface HubTopic {
   id: string;
   subjectId: string;
+  languageName: string;
+  level: TutorialLevel;
   chapter: string;
   title: string;
   intro: string;
   access: "public" | "enrolled";
-  w3schoolsUrl?: string;
   objectives: string[];
   explanation: string[];
   terminology: { term: string; definition: string }[];
@@ -47,39 +53,39 @@ export const HUB_SUBJECTS: HubSubject[] = [
     id: "web-dev",
     name: "Web Development",
     category: "Frontend & UI",
-    description: "HTML5, CSS3, Responsive Web Design, CSS Grid, JavaScript, DOM, Forms, React, and Website Projects.",
+    description: "Level-by-level mastery of HTML5, CSS3, JavaScript, and React.",
     accentColor: "#4B16A8",
-    topicsList: ["HTML", "HTML5", "CSS", "CSS3", "Responsive Web Design", "CSS Grid", "JavaScript", "DOM", "Forms", "React", "Website Projects"],
+    topicsList: ["HTML5", "CSS3", "JavaScript", "React"],
   },
   {
     id: "programming",
     name: "Programming",
     category: "Core Computer Science",
-    description: "C, C++, Java, Python, Variables, Operators, Conditions, Loops, Functions, Arrays, Pointers, and OOP.",
+    description: "Level-by-level mastery of C, C++, Java, and Python.",
     accentColor: "#321078",
-    topicsList: ["C", "C++", "Java", "Python", "Variables", "Operators", "Conditions", "Loops", "Functions", "Arrays", "OOP"],
+    topicsList: ["C", "C++", "Java", "Python"],
   },
   {
     id: "database",
     name: "Database",
     category: "Data & Queries",
-    description: "SQL, Oracle SQL, MySQL, Database Fundamentals, Tables, Queries, Joins, and Relationships.",
+    description: "Level-by-level mastery of SQL, Oracle SQL, and MySQL.",
     accentColor: "#4B16A8",
-    topicsList: ["SQL", "Oracle SQL", "MySQL", "Database Fundamentals", "Tables", "Queries", "Joins", "Relationships"],
+    topicsList: ["SQL", "Joins", "Views & Transactions"],
   },
   {
     id: "data-analytics",
     name: "Data Analytics & AI",
     category: "Analytics, ML & BI",
-    description: "Advanced Excel, Data Cleaning, Pivot Tables, SQL for Analysis, Python, NumPy, Pandas, TensorFlow, Data Visualization, Power BI.",
+    description: "Level-by-level mastery of NumPy, Pandas, TensorFlow, and Visualization.",
     accentColor: "#321078",
-    topicsList: ["Advanced Excel", "Data Cleaning", "Pivot Tables", "SQL for Analysis", "Python", "NumPy", "Pandas", "TensorFlow", "Data Visualization", "Power BI"],
+    topicsList: ["NumPy", "Pandas", "TensorFlow", "Power BI & Charts"],
   },
   {
     id: "office",
     name: "Office Productivity",
     category: "Workplace Essentials",
-    description: "MS Word, MS Excel, MS PowerPoint, and MS Access for everyday business and academic productivity.",
+    description: "MS Word, MS Excel, MS PowerPoint, and MS Access.",
     accentColor: "#4B16A8",
     topicsList: ["MS Word", "MS Excel", "MS PowerPoint", "MS Access"],
   },
@@ -87,17 +93,17 @@ export const HUB_SUBJECTS: HubSubject[] = [
     id: "accounting",
     name: "Accounting",
     category: "Finance & GST",
-    description: "Accounting Fundamentals, Tally Prime, GST Basics, Voucher Entries, Ledgers, and Financial Reports.",
+    description: "Accounting Fundamentals, Tally Prime, GST Basics, and Financial Reports.",
     accentColor: "#321078",
-    topicsList: ["Accounting Fundamentals", "Tally Prime", "GST Basics", "Voucher Entries", "Ledgers", "Reports"],
+    topicsList: ["Accounting Fundamentals", "Tally Prime", "GST Basics"],
   },
   {
     id: "graphics",
     name: "Graphic Designing",
     category: "Creative & Print",
-    description: "CorelDRAW, Adobe Photoshop, Adobe Illustrator, and Adobe InDesign for print and digital media.",
+    description: "CorelDRAW, Adobe Photoshop, Adobe Illustrator, and Adobe InDesign.",
     accentColor: "#4B16A8",
-    topicsList: ["CorelDRAW", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign"],
+    topicsList: ["CorelDRAW", "Photoshop", "Illustrator", "InDesign"],
   },
 ];
 

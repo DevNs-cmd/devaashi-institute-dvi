@@ -43,6 +43,7 @@ export function LearningHubClient({
   }, [initialSubject, initialTopic]);
 
   const [activeTopicId, setActiveTopicId] = useState(startTopic.id);
+  const [levelFilter, setLevelFilter] = useState<string>("All");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [progressMap, setProgressMap] = useState<Record<string, ProgressRow>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
@@ -197,30 +198,75 @@ export function LearningHubClient({
             sidebarOpen ? "block" : "hidden lg:block"
           }`}
         >
-          <div className="border border-[#E8E9F0] rounded-2xl bg-[#F7F8FC] p-4 space-y-5">
+          <div className="border border-[#E8E9F0] rounded-2xl bg-[#F7F8FC] p-4 space-y-4">
+            <div className="space-y-1.5">
+              <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#697386] px-1">
+                Filter by Level
+              </p>
+              <div className="grid grid-cols-2 gap-1">
+                {["All", "Level 1: Beginner", "Level 2: Intermediate", "Level 3: Advanced"].map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setLevelFilter(lvl)}
+                    className={`px-2 py-1 rounded-md text-[10px] font-bold border text-center ${
+                      levelFilter === lvl
+                        ? "bg-[#4B16A8] text-white border-[#4B16A8]"
+                        : "bg-white text-[#697386] border-[#E8E9F0]"
+                    }`}
+                  >
+                    {lvl === "All" ? "All Levels" : lvl.split(":")[0]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {HUB_SUBJECTS.map((subj) => {
-              const subjTopics = HUB_TOPICS.filter((t) => t.subjectId === subj.id);
+              const subjTopics = HUB_TOPICS.filter(
+                (t) => t.subjectId === subj.id && (levelFilter === "All" || t.level === levelFilter)
+              );
+              if (subjTopics.length === 0) return null;
               return (
                 <div key={subj.id} className="space-y-1.5">
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#321078] px-2">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#321078] px-2 pt-2 border-t border-[#E8E9F0]">
                     {subj.name}
                   </h2>
                   <div className="space-y-1">
                     {subjTopics.map((topic) => {
                       const active = topic.id === activeTopic.id;
                       const done = Boolean(progressMap[topic.id]?.completed);
+                      const shortLvl = topic.level.startsWith("Level 1")
+                        ? "L1"
+                        : topic.level.startsWith("Level 2")
+                        ? "L2"
+                        : "L3";
                       return (
                         <button
                           key={topic.id}
                           type="button"
                           onClick={() => selectTopic(topic.id)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
+                          className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2 transition-colors ${
                             active
                               ? "bg-[#4B16A8] text-white font-semibold"
                               : "text-[#202033] hover:bg-white"
                           }`}
                         >
-                          <span className="truncate">{topic.title}</span>
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
+                                active
+                                  ? "bg-white/20 text-white"
+                                  : shortLvl === "L1"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : shortLvl === "L2"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-purple-100 text-[#321078]"
+                              }`}
+                            >
+                              {shortLvl}
+                            </span>
+                            <span className="truncate">{topic.title}</span>
+                          </span>
                           <span className="flex items-center gap-1 shrink-0">
                             {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                           </span>
@@ -240,10 +286,17 @@ export function LearningHubClient({
               {/* Title & Actions */}
               <div className="space-y-4 border-b border-[#E8E9F0] pb-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F7F8FC] border border-[#E8E9F0] text-[#4B16A8]">
-                    {activeTopic.chapter} •{" "}
-                    {activeTopic.access === "public" ? "Free Public Resource" : "Enrolled Resource"}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#321078] text-white">
+                      {activeTopic.languageName}
+                    </span>
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D8A52B]/20 text-[#202033]">
+                      {activeTopic.level}
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F7F8FC] border border-[#E8E9F0] text-[#4B16A8]">
+                      {activeTopic.chapter}
+                    </span>
+                  </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"

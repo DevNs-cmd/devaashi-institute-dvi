@@ -1,186 +1,373 @@
 import type { HubTopic } from "../learning-hub";
 
 export const DATABASE_ANALYTICS_TOPICS: HubTopic[] = [
+  // ================= SQL (L1, L2, L3) =================
+  {
+    id: "sql-level-1",
+    subjectId: "database",
+    languageName: "SQL",
+    level: "Level 1: Beginner",
+    chapter: "SQL, Oracle SQL & MySQL",
+    title: "SQL L1: Tables, Constraints, INSERT, SELECT & WHERE",
+    intro: "Create your first relational tables and query rows using SELECT, WHERE, and ORDER BY.",
+    access: "public",
+    objectives: [
+      "Create tables with PRIMARY KEY, NOT NULL, and UNIQUE constraints",
+      "Insert, update, and delete rows safely",
+      "Filter and sort rows with WHERE and ORDER BY",
+    ],
+    explanation: [
+      "SQL (Structured Query Language) is the universal language for Oracle SQL, MySQL, PostgreSQL, and SQLite. Every table stores structured rows with typed columns.",
+    ],
+    terminology: [
+      { term: "PRIMARY KEY", definition: "Uniquely identifies each row in a table." },
+      { term: "WHERE", definition: "Filters rows matching a condition." },
+    ],
+    steps: ["Always specify a WHERE clause on UPDATE and DELETE.", "Use ORDER BY col DESC for descending order."],
+    codeExample: {
+      language: "sql",
+      code: `CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL, fee INTEGER);
+INSERT INTO courses VALUES (1, 'HTML/CSS', 2400), (2, 'Python', 5700), (3, 'SQL', 3600);
+SELECT title, fee FROM courses WHERE fee < 5000 ORDER BY fee ASC;`,
+      outputPreview: "HTML/CSS | 2400\nSQL | 3600",
+    },
+    exercises: ["Insert a 4th course 'Java' with fee 5000 and query courses >= 3500."],
+    quiz: [
+      {
+        question: "Which SQL clause sorts query results?",
+        options: ["GROUP BY", "WHERE", "ORDER BY", "HAVING"],
+        correctIndex: 2,
+        explanation: "ORDER BY sorts rows ascending (ASC) or descending (DESC).",
+      },
+    ],
+    miniAssignment: "Create a Students table and write 3 SELECT queries with WHERE and ORDER BY.",
+    relatedTopicIds: ["sql-queries-joins", "sql-subqueries-views"],
+  },
   {
     id: "sql-queries-joins",
     subjectId: "database",
+    languageName: "SQL",
+    level: "Level 2: Intermediate",
     chapter: "SQL, Oracle SQL & MySQL",
-    title: "SQL Tables, Queries & Joins",
-    intro: "Query relational databases confidently using CREATE TABLE, SELECT, WHERE, GROUP BY, and JOINs.",
+    title: "SQL L2: Aggregations, GROUP BY & Relational Joins",
+    intro: "Summarize data with COUNT/SUM/AVG and combine related tables using INNER JOIN and LEFT JOIN.",
     access: "public",
     objectives: [
-      "Create normalized tables with PRIMARY KEY and FOREIGN KEY",
-      "Filter and aggregate records with WHERE, GROUP BY, and HAVING",
+      "Group rows and filter aggregates with GROUP BY and HAVING",
+      "Link tables with FOREIGN KEY relationships",
       "Combine tables using INNER JOIN and LEFT JOIN",
     ],
     explanation: [
-      "SQL (Structured Query Language) is the universal standard across Oracle SQL, MySQL, PostgreSQL, and SQLite. Relational databases organize data into tables linked by keys.",
-      "INNER JOIN returns rows matching in both tables, while LEFT JOIN keeps all rows from the left table even when no match exists on the right.",
+      "INNER JOIN returns matching rows across both tables, while LEFT JOIN preserves every row from the left table even when no match exists on the right.",
     ],
     terminology: [
-      { term: "Primary Key", definition: "A column that uniquely identifies each row in a table." },
-      { term: "Foreign Key", definition: "A column referencing the Primary Key of another table." },
+      { term: "FOREIGN KEY", definition: "Column referencing a PRIMARY KEY in another table." },
+      { term: "HAVING", definition: "Filters aggregated groups created by GROUP BY." },
     ],
-    steps: [
-      "Define tables with CREATE TABLE and constraints.",
-      "Insert records with INSERT INTO.",
-      "Join related tables using JOIN ... ON.",
-    ],
+    steps: ["Join on matching key columns (e.g., s.id = e.student_id)."],
     codeExample: {
       language: "sql",
-      code: `CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT);
-CREATE TABLE enrollments (id INTEGER PRIMARY KEY, student_id INTEGER, course TEXT, fee INTEGER);
-
-INSERT INTO students VALUES (1, 'Aarav', 'Delhi'), (2, 'Priya', 'Noida');
-INSERT INTO enrollments VALUES (1, 1, 'Python', 5700), (2, 2, 'Data Analytics', 0);
-
-SELECT s.name, e.course, e.fee
-FROM students s
-INNER JOIN enrollments e ON s.id = e.student_id;`,
-      outputPreview: "Aarav | Python | 5700\nPriya | Data Analytics | 0",
+      code: `CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE enrollments (id INTEGER PRIMARY KEY, student_id INTEGER, course TEXT);
+INSERT INTO students VALUES (1, 'Aarav'), (2, 'Priya');
+INSERT INTO enrollments VALUES (1, 1, 'Python'), (2, 2, 'Data Analytics');
+SELECT s.name, e.course FROM students s INNER JOIN enrollments e ON s.id = e.student_id;`,
+      outputPreview: "Aarav | Python\nPriya | Data Analytics",
     },
-    exercises: [
-      "Write a query to count enrollments per course using GROUP BY.",
-      "Test LEFT JOIN after adding a student with no enrollment.",
-    ],
+    exercises: ["Add a 3rd student with no enrollment and compare INNER JOIN vs LEFT JOIN."],
     quiz: [
       {
-        question: "Which SQL clause filters aggregated groups created by GROUP BY?",
+        question: "Which clause filters groups created by GROUP BY?",
         options: ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
         correctIndex: 1,
-        explanation: "HAVING filters grouped results; WHERE filters individual rows before grouping.",
+        explanation: "HAVING filters grouped aggregates.",
       },
     ],
-    miniAssignment: "Create an Orders and Customers schema in the SQL Playground and write 5 analytical queries.",
-    relatedTopicIds: ["sql-subqueries-views", "data-analytics-pandas"],
+    miniAssignment: "Create Orders & Customers tables and compute total spend per customer.",
+    relatedTopicIds: ["sql-level-1", "sql-subqueries-views"],
   },
   {
     id: "sql-subqueries-views",
     subjectId: "database",
-    chapter: "Oracle SQL & MySQL",
-    title: "SQL Aggregations, Subqueries, Views & Transactions",
-    intro: "Write nested subqueries, aggregate KPIs (COUNT, SUM, AVG), reusable Views, and ACID transactions.",
+    languageName: "SQL",
+    level: "Level 3: Advanced",
+    chapter: "SQL, Oracle SQL & MySQL",
+    title: "SQL L3: Subqueries, CTEs, Views & Transactions",
+    intro: "Write nested subqueries, Common Table Expressions (WITH), reusable Views, and ACID transactions.",
     access: "public",
     objectives: [
-      "Use aggregate functions SUM, AVG, MIN, MAX, and COUNT",
-      "Write scalar and IN subqueries inside WHERE clauses",
-      "Create VIEWs and understand COMMIT / ROLLBACK transactions",
+      "Write nested subqueries and CTEs (WITH ... AS)",
+      "Create reusable reporting VIEWs",
+      "Use BEGIN, COMMIT, and ROLLBACK transactions",
     ],
     explanation: [
-      "Aggregate functions summarize rows into KPIs. A View is a saved virtual table backed by a SELECT query, ideal for clean reporting.",
-      "Transactions (BEGIN, COMMIT, ROLLBACK) guarantee that multi-step database updates either succeed completely or roll back cleanly.",
+      "Subqueries and CTEs break complex analytical queries into readable steps. Views save complex joins as virtual tables.",
     ],
     terminology: [
-      { term: "Subquery", definition: "A SELECT query nested inside another SQL statement." },
-      { term: "View", definition: "A saved virtual table created with CREATE VIEW." },
+      { term: "CTE", definition: "Common Table Expression defined with WITH temp AS (...)." },
+      { term: "COMMIT / ROLLBACK", definition: "Persist or undo changes inside an ACID transaction." },
     ],
-    steps: [
-      "Use COUNT(*) and SUM(amount) with GROUP BY.",
-      "Wrap a nested SELECT inside parentheses for subqueries.",
-      "Use CREATE VIEW view_name AS SELECT ... to save reports.",
-    ],
+    steps: ["Use CTEs for multi-step reporting queries.", "Create Views for recurring reports."],
     codeExample: {
       language: "sql",
       code: `CREATE TABLE fees (student TEXT, course TEXT, amount INTEGER);
 INSERT INTO fees VALUES ('Aarav', 'Python', 5700), ('Neha', 'Python', 5700), ('Rohan', 'SQL', 3600);
-
-SELECT course, COUNT(*) AS students, SUM(amount) AS total_fee
-FROM fees
-GROUP BY course
-HAVING SUM(amount) > 4000;`,
-      outputPreview: "Python | 2 | 11400",
+SELECT student, amount FROM fees WHERE amount > (SELECT AVG(amount) FROM fees);`,
+      outputPreview: "Aarav | 5700\nNeha | 5700",
     },
-    exercises: [
-      "Find the course with the highest average fee.",
-      "Create a VIEW called python_students.",
-    ],
+    exercises: ["Create a VIEW named high_fee_students."],
     quiz: [
       {
-        question: "Which SQL command permanently saves changes made in a transaction?",
+        question: "Which SQL command permanently saves transaction changes?",
         options: ["SAVE", "COMMIT", "ROLLBACK", "GRANT"],
         correctIndex: 1,
-        explanation: "COMMIT persists all changes in the current transaction; ROLLBACK undoes them.",
+        explanation: "COMMIT persists transaction changes.",
       },
     ],
-    miniAssignment: "Build a Student Marks SQL database and query students scoring above the class average.",
-    relatedTopicIds: ["sql-queries-joins", "data-analytics-pandas"],
+    miniAssignment: "Write a CTE-based SQL report ranking courses by total revenue.",
+    relatedTopicIds: ["sql-queries-joins", "numpy-level-1"],
+  },
+
+  // ================= NUMPY (L1, L2, L3) =================
+  {
+    id: "numpy-level-1",
+    subjectId: "data-analytics",
+    languageName: "NumPy",
+    level: "Level 1: Beginner",
+    chapter: "NumPy",
+    title: "NumPy L1: ndarrays, Shapes, Data Types & Generators",
+    intro: "Create fast multi-dimensional NumPy arrays and inspect shape, ndim, and dtype.",
+    access: "public",
+    objectives: [
+      "Create arrays with np.array(), np.zeros(), np.ones(), and np.arange()",
+      "Inspect arr.shape, arr.ndim, arr.size, and arr.dtype",
+      "Understand why NumPy is faster than Python lists",
+    ],
+    explanation: [
+      "NumPy stores homogeneous numerical data in contiguous memory blocks, enabling C-speed vectorized operations in Python.",
+    ],
+    terminology: [
+      { term: "ndarray", definition: "NumPy's N-dimensional array object." },
+      { term: "shape", definition: "Tuple showing the size of each dimension (rows, cols)." },
+    ],
+    steps: ["Import as import numpy as np.", "Check arr.shape before matrix math."],
+    codeExample: {
+      language: "python",
+      code: `# NumPy Level 1 Concepts (runnable in Python sandbox)
+# import numpy as np
+# arr = np.arange(1, 7).reshape(2, 3)
+arr_2d = [[1, 2, 3], [4, 5, 6]]
+print("2x3 Matrix:", arr_2d)
+print("Rows:", len(arr_2d), "Cols:", len(arr_2d[0]))`,
+      outputPreview: "2x3 Matrix: [[1, 2, 3], [4, 5, 6]]\nRows: 2 Cols: 3",
+    },
+    exercises: ["Write what np.arange(0, 20, 5) produces."],
+    quiz: [
+      {
+        question: "Which attribute returns the dimensions (rows, columns) of a NumPy array?",
+        options: ["arr.len", "arr.shape", "arr.dims", "arr.count"],
+        correctIndex: 1,
+        explanation: "arr.shape returns a tuple of dimension sizes.",
+      },
+    ],
+    miniAssignment: "Design a 3x3 identity matrix and explain its shape and dtype.",
+    relatedTopicIds: ["numpy-fundamentals", "numpy-level-3"],
   },
   {
     id: "numpy-fundamentals",
     subjectId: "data-analytics",
+    languageName: "NumPy",
+    level: "Level 2: Intermediate",
     chapter: "NumPy",
-    title: "NumPy Arrays, Indexing, Vectorization & Statistics",
-    intro: "Perform fast numerical computing in Python with NumPy N-dimensional arrays, slicing, and broadcasting.",
+    title: "NumPy L2: Indexing, Slicing, Boolean Masks & Reshaping",
+    intro: "Slice 1D/2D arrays, filter values with boolean masks, and reshape dimensions cleanly.",
     access: "public",
     objectives: [
-      "Create 1D and 2D arrays with np.array(), np.zeros(), np.arange(), and np.linspace()",
-      "Inspect array shape, dtype, and ndim",
-      "Apply vectorized math, broadcasting, and statistics (mean, std, sum)",
+      "Slice rows and columns using arr[row_slice, col_slice]",
+      "Filter elements with boolean conditions like arr[arr >= 75]",
+      "Reshape arrays with .reshape() and .flatten()",
     ],
     explanation: [
-      "NumPy (Numerical Python) is the foundation of Python data science, Pandas, and TensorFlow. Unlike Python lists, NumPy ndarrays store homogeneous data in contiguous memory, making math operations 10x–100x faster.",
-      "Vectorization lets you add, multiply, or filter entire arrays in a single expression (e.g., scores * 1.1) without writing slow Python for-loops.",
+      "Boolean masking lets you select all values meeting a condition in one readable expression without writing loops.",
     ],
     terminology: [
-      { term: "ndarray", definition: "NumPy's N-dimensional homogeneous array object." },
-      { term: "Broadcasting", definition: "NumPy's rule for performing element-wise operations between arrays of different shapes." },
+      { term: "Boolean Mask", definition: "True/False array used to filter matching elements." },
+      { term: "Slicing", definition: "Selecting sub-ranges using start:stop:step." },
     ],
-    steps: [
-      "Import NumPy using the standard alias: import numpy as np.",
-      "Check dimensions with arr.shape and arr.dtype.",
-      "Use boolean masks like arr[arr >= 75] for fast filtering.",
-    ],
+    steps: ["Use arr[:, 0] to extract the first column of a 2D matrix."],
     codeExample: {
       language: "python",
-      code: `# Vectorized statistics (NumPy-style & pure Python compatible)
-scores = [72, 85, 91, 64, 88]
-# With NumPy: arr = np.array(scores); print(arr.mean(), arr.max())
-mean_score = sum(scores) / len(scores)
-curved = [min(100, s + 5) for s in scores]
-print("Original:", scores)
-print("Mean:", mean_score, "| Curved (+5):", curved)`,
-      outputPreview: "Original: [72, 85, 91, 64, 88]\nMean: 80.0 | Curved (+5): [77, 90, 96, 69, 93]",
+      code: `scores = [72, 85, 91, 64, 88]
+# NumPy equivalent: arr[arr >= 80]
+distinction = [s for s in scores if s >= 80]
+print("Scores >= 80:", distinction)`,
+      outputPreview: "Scores >= 80: [85, 91, 88]",
     },
-    exercises: [
-      "Given a 2D matrix of 3 students × 3 subjects, compute row-wise averages (axis=1).",
-      "Create an array of even numbers from 2 to 20 using np.arange(2, 21, 2).",
-    ],
+    exercises: ["Filter scores between 70 and 90 inclusive."],
     quiz: [
       {
-        question: "Which NumPy attribute returns the dimensions (rows, columns) of an array?",
-        options: ["arr.size", "arr.shape", "arr.len", "arr.type"],
+        question: "In a 2D NumPy array arr, what does arr[:, 1] select?",
+        options: ["Row 1", "Column 1 across all rows", "Only element (1,1)", "Last row"],
         correctIndex: 1,
-        explanation: "arr.shape returns a tuple representing the size along each dimension.",
+        explanation: ": selects all rows, and 1 selects column index 1.",
       },
     ],
-    miniAssignment: "Write a NumPy script that normalizes a dataset of marks between 0 and 1 using (x - min) / (max - min).",
-    relatedTopicIds: ["data-analytics-pandas", "tensorflow-deep-learning"],
+    miniAssignment: "Filter a list of 10 temperatures above 30°C and compute their average.",
+    relatedTopicIds: ["numpy-level-1", "numpy-level-3"],
+  },
+  {
+    id: "numpy-level-3",
+    subjectId: "data-analytics",
+    languageName: "NumPy",
+    level: "Level 3: Advanced",
+    chapter: "NumPy",
+    title: "NumPy L3: Vectorization, Broadcasting & Axis Aggregations",
+    intro: "Perform high-speed vectorized math, broadcasting across shapes, and axis-wise statistics.",
+    access: "public",
+    objectives: [
+      "Understand broadcasting rules between 2D and 1D arrays",
+      "Compute axis=0 (column) and axis=1 (row) sums and means",
+      "Normalize datasets using min-max scaling and z-scores",
+    ],
+    explanation: [
+      "Broadcasting automatically stretches smaller arrays across compatible dimensions during arithmetic, powering fast feature normalization in ML pipelines.",
+    ],
+    terminology: [
+      { term: "Broadcasting", definition: "Automatic shape alignment during element-wise arithmetic." },
+      { term: "axis=0 / axis=1", definition: "axis=0 operates down columns; axis=1 operates across rows." },
+    ],
+    steps: ["Normalize features before feeding them into TensorFlow or ML models."],
+    codeExample: {
+      language: "python",
+      code: `values = [10, 20, 30, 40, 50]
+vmin, vmax = min(values), max(values)
+normalized = [(v - vmin) / (vmax - vmin) for v in values]
+print("Min-Max Normalized:", normalized)`,
+      outputPreview: "Min-Max Normalized: [0.0, 0.25, 0.5, 0.75, 1.0]",
+    },
+    exercises: ["Compute z-score normalization: (x - mean) / std."],
+    quiz: [
+      {
+        question: "In NumPy, what does arr.sum(axis=0) compute for a 2D matrix?",
+        options: ["Sum of each row", "Sum of each column", "Total scalar sum", "Diagonal sum"],
+        correctIndex: 1,
+        explanation: "axis=0 collapses rows, returning column sums.",
+      },
+    ],
+    miniAssignment: "Implement min-max normalization on a 2D table of student marks.",
+    relatedTopicIds: ["numpy-fundamentals", "pandas-level-1"],
+  },
+
+  // ================= PANDAS (L1, L2, L3) =================
+  {
+    id: "pandas-level-1",
+    subjectId: "data-analytics",
+    languageName: "Pandas",
+    level: "Level 1: Beginner",
+    chapter: "Pandas",
+    title: "Pandas L1: Series, DataFrames & CSV Inspection",
+    intro: "Load tabular datasets into Pandas DataFrames and inspect columns, types, and summary stats.",
+    access: "public",
+    objectives: [
+      "Create Series and DataFrames from Python dicts/lists",
+      "Read CSV files with pd.read_csv()",
+      "Inspect data with .head(), .info(), and .describe()",
+    ],
+    explanation: [
+      "A Pandas DataFrame is a 2D labeled spreadsheet in Python where each column is a Series.",
+    ],
+    terminology: [
+      { term: "Series", definition: "1D labeled column in Pandas." },
+      { term: "DataFrame", definition: "2D labeled table of rows and columns." },
+    ],
+    steps: ["Import as import pandas as pd.", "Always run df.info() first to spot missing values or wrong types."],
+    codeExample: {
+      language: "python",
+      code: `records = [
+    {"student": "Aarav", "course": "Python", "score": 88},
+    {"student": "Priya", "course": "SQL", "score": 94},
+]
+for r in records:
+    print(r["student"], "->", r["course"], r["score"])`,
+      outputPreview: "Aarav -> Python 88\nPriya -> SQL 94",
+    },
+    exercises: ["List what df.shape and df.columns return for a 100-row, 5-column CSV."],
+    quiz: [
+      {
+        question: "Which Pandas method displays summary statistics (mean, min, max) for numeric columns?",
+        options: ["df.info()", "df.describe()", "df.head()", "df.dtypes"],
+        correctIndex: 1,
+        explanation: "df.describe() computes count, mean, std, min, quartiles, and max.",
+      },
+    ],
+    miniAssignment: "Design a 5-row Student DataFrame schema with 4 columns.",
+    relatedTopicIds: ["data-analytics-pandas", "pandas-level-3"],
   },
   {
     id: "data-analytics-pandas",
     subjectId: "data-analytics",
-    chapter: "Pandas & Data Cleaning",
-    title: "Pandas Series, DataFrames, Cleaning & GroupBy",
-    intro: "Clean raw CSV/Excel datasets and compute grouped insights using Pandas DataFrames.",
+    languageName: "Pandas",
+    level: "Level 2: Intermediate",
+    chapter: "Pandas",
+    title: "Pandas L2: Data Cleaning, Missing Values & Filtering",
+    intro: "Clean messy real-world datasets by handling NaNs, removing duplicates, and filtering rows.",
     access: "public",
     objectives: [
-      "Load CSV/Excel tables with pd.read_csv()",
-      "Detect and handle missing values (isna, fillna, dropna) and duplicates",
-      "Filter rows and summarize KPIs with groupby()",
+      "Detect missing values with df.isna().sum()",
+      "Impute or drop NaNs using fillna() and dropna()",
+      "Filter rows with boolean conditions and .loc[]",
     ],
     explanation: [
-      "Pandas provides two core structures: Series (1D labeled column) and DataFrame (2D labeled table). Together with NumPy, Pandas handles data cleaning, merging, reshaping, and aggregation.",
-      "Using df.isna().sum(), df.fillna(), df.drop_duplicates(), and df.groupby(), analysts turn messy raw spreadsheets into reliable business summaries.",
+      "70% of real-world analytics is data cleaning. Handling missing values and duplicate rows ensures accurate reports.",
     ],
     terminology: [
-      { term: "DataFrame", definition: "A 2D labeled tabular data structure in Pandas with heterogeneous columns." },
-      { term: "GroupBy", definition: "Split-apply-combine operation to aggregate metrics per category." },
+      { term: "NaN", definition: "Not a Number — Pandas marker for missing values." },
+      { term: ".loc[]", definition: "Label-based row and column selection." },
     ],
-    steps: [
-      "Inspect datasets with df.head(), df.info(), and df.describe().",
-      "Clean missing values and standardize date/string columns.",
-      "Aggregate metrics using df.groupby('category')['sales'].sum().",
+    steps: ["Check duplicates with df.duplicated().sum().", "Standardize text columns with .str.strip().str.title()."],
+    codeExample: {
+      language: "python",
+      code: `raw_sales = [1200, None, 1500, None, 1800]
+clean_sales = [x for x in raw_sales if x is not None]
+avg = sum(clean_sales) / len(clean_sales)
+filled = [x if x is not None else avg for x in raw_sales]
+print("Cleaned & Mean-Imputed:", filled)`,
+      outputPreview: "Cleaned & Mean-Imputed: [1200, 1500.0, 1500, 1500.0, 1800]",
+    },
+    exercises: ["Replace None values with 0 instead of the mean."],
+    quiz: [
+      {
+        question: "Which Pandas method removes duplicate rows?",
+        options: ["df.unique()", "df.drop_duplicates()", "df.clean()", "df.distinct()"],
+        correctIndex: 1,
+        explanation: "df.drop_duplicates() removes duplicate rows.",
+      },
     ],
+    miniAssignment: "Write a Python cleaning script that strips whitespace and removes None entries.",
+    relatedTopicIds: ["pandas-level-1", "pandas-level-3"],
+  },
+  {
+    id: "pandas-level-3",
+    subjectId: "data-analytics",
+    languageName: "Pandas",
+    level: "Level 3: Advanced",
+    chapter: "Pandas",
+    title: "Pandas L3: GroupBy Aggregations, Merging & Pivot Tables",
+    intro: "Aggregate business KPIs with groupby(), join tables with pd.merge(), and build Pivot Tables.",
+    access: "public",
+    objectives: [
+      "Summarize metrics per category using groupby().agg()",
+      "Join DataFrames with pd.merge(..., how='inner'|'left')",
+      "Reshape tables with pd.pivot_table()",
+    ],
+    explanation: [
+      "GroupBy and Merge bring SQL-style relational power directly into Python DataFrames.",
+    ],
+    terminology: [
+      { term: "pd.merge()", definition: "Combines two DataFrames on a shared key column." },
+      { term: "pivot_table()", definition: "Creates Excel-style cross-tabulated summaries." },
+    ],
+    steps: ["Use .groupby('dept')['sales'].agg(['sum', 'mean', 'count'])."],
     codeExample: {
       language: "python",
       code: `data = [
@@ -194,89 +381,172 @@ for row in data:
 print("Department Totals:", totals)`,
       outputPreview: "Department Totals: {'IT': 27000, 'Accounts': 9500}",
     },
-    exercises: [
-      "Compute the average sales per department.",
-      "Sort departments from highest to lowest total sales.",
-    ],
+    exercises: ["Compute both total and average sales per department."],
     quiz: [
       {
-        question: "Which Pandas method groups rows by a column for aggregation?",
-        options: ["df.sort_values()", "df.groupby()", "df.merge()", "df.head()"],
+        question: "Which Pandas method summarizes rows by a categorical column?",
+        options: ["df.sort_values()", "df.groupby()", "df.head()", "df.isna()"],
         correctIndex: 1,
-        explanation: "groupby() splits rows into groups and applies summary functions like sum() or mean().",
+        explanation: "groupby() aggregates rows by category.",
       },
     ],
-    miniAssignment: "Write a Python script that cleans a list of messy sales records (removing None values) and prints total revenue.",
-    relatedTopicIds: ["numpy-fundamentals", "tensorflow-deep-learning"],
+    miniAssignment: "Summarize a multi-department sales dataset by region and quarter.",
+    relatedTopicIds: ["data-analytics-pandas", "tensorflow-level-1"],
+  },
+
+  // ================= TENSORFLOW (L1, L2, L3) =================
+  {
+    id: "tensorflow-level-1",
+    subjectId: "data-analytics",
+    languageName: "TensorFlow",
+    level: "Level 1: Beginner",
+    chapter: "TensorFlow & AI",
+    title: "TensorFlow L1: Tensors, Shapes & Tensor Operations",
+    intro: "Understand Tensors — the multi-dimensional building blocks of TensorFlow deep learning.",
+    access: "public",
+    objectives: [
+      "Distinguish scalars (0D), vectors (1D), matrices (2D), and higher-rank Tensors",
+      "Create tf.constant() and trainable tf.Variable() tensors",
+      "Inspect tensor.shape and tensor.dtype",
+    ],
+    explanation: [
+      "TensorFlow represents all data and weights as Tensors. Unlike tf.constant (immutable), tf.Variable stores model weights updated during training.",
+    ],
+    terminology: [
+      { term: "Tensor", definition: "Multi-dimensional array supporting CPU/GPU acceleration." },
+      { term: "Rank", definition: "Number of dimensions of a tensor (0D scalar, 1D vector, 2D matrix)." },
+    ],
+    steps: ["Import as import tensorflow as tf.", "Convert NumPy arrays to tensors seamlessly."],
+    codeExample: {
+      language: "python",
+      code: `# TensorFlow Level 1: Tensor Math Concept
+# a = tf.constant([[1, 2], [3, 4]])
+# b = tf.constant([[5, 6], [7, 8]])
+# print(tf.add(a, b))
+a = [[1, 2], [3, 4]]
+b = [[5, 6], [7, 8]]
+added = [[a[i][j] + b[i][j] for j in range(2)] for i in range(2)]
+print("Tensor Add Result:", added)`,
+      outputPreview: "Tensor Add Result: [[6, 8], [10, 12]]",
+    },
+    exercises: ["Compute element-wise multiplication of matrices a and b."],
+    quiz: [
+      {
+        question: "Which TensorFlow object holds mutable weights updated during training?",
+        options: ["tf.constant", "tf.Variable", "tf.tuple", "tf.static"],
+        correctIndex: 1,
+        explanation: "tf.Variable stores mutable tensors updated by optimizers.",
+      },
+    ],
+    miniAssignment: "Represent a batch of 4 images (28x28 grayscale) and state its 3D/4D tensor shape.",
+    relatedTopicIds: ["tensorflow-deep-learning", "tensorflow-level-3"],
   },
   {
     id: "tensorflow-deep-learning",
     subjectId: "data-analytics",
+    languageName: "TensorFlow",
+    level: "Level 2: Intermediate",
     chapter: "TensorFlow & AI",
-    title: "TensorFlow Tensors, Keras Sequential Models & Training",
-    intro: "Understand how TensorFlow & Keras build, compile, train, and evaluate neural networks on tensors.",
+    title: "TensorFlow L2: Keras Sequential Models, Layers & Activations",
+    intro: "Build neural networks by stacking Dense layers and activation functions with tf.keras.Sequential.",
     access: "public",
     objectives: [
-      "Understand Tensors (scalars, vectors, matrices) and tf.constant / tf.Variable",
-      "Build a neural network with tf.keras.Sequential and Dense layers",
-      "Configure optimizer, loss function, and metrics in model.compile() and model.fit()",
+      "Stack layers in tf.keras.Sequential",
+      "Choose ReLU for hidden layers and Sigmoid/Softmax for output layers",
+      "Understand forward pass: z = W*x + b -> activation(z)",
     ],
     explanation: [
-      "TensorFlow is an end-to-end open-source machine learning platform. At its core are Tensors — multi-dimensional arrays similar to NumPy arrays that can run on CPUs, GPUs, and TPUs.",
-      "Using TensorFlow's high-level Keras API (tf.keras), you stack layers inside a Sequential model, compile it with an optimizer (like 'adam') and loss function, and train it with model.fit(X_train, y_train, epochs=10).",
+      "Each Dense layer computes weighted sums plus bias, then applies a non-linear activation like ReLU so the network can learn complex patterns.",
     ],
     terminology: [
-      { term: "Tensor", definition: "A generalized N-dimensional array used as the fundamental data unit in TensorFlow." },
-      { term: "Epoch", definition: "One complete pass of the entire training dataset through the neural network." },
-      { term: "Activation Function", definition: "Non-linear function (such as ReLU or Softmax) applied to a neuron's output." },
+      { term: "ReLU", definition: "Rectified Linear Unit: max(0, z) — standard hidden-layer activation." },
+      { term: "Softmax", definition: "Converts output scores into multi-class probabilities summing to 1." },
     ],
-    steps: [
-      "Prepare and normalize input features (NumPy arrays) and split into train/test sets.",
-      "Define layers with tf.keras.Sequential([Dense(64, activation='relu'), Dense(1)]).",
-      "Compile with optimizer='adam', train with model.fit(), and evaluate on unseen test data.",
-    ],
+    steps: ["Specify input_shape on the first layer.", "Inspect layer parameter counts with model.summary()."],
     codeExample: {
       language: "python",
-      code: `# TensorFlow / Keras Neural Network Blueprint
-# import tensorflow as tf
-# model = tf.keras.Sequential([
-#     tf.keras.layers.Dense(16, activation="relu", input_shape=(4,)),
-#     tf.keras.layers.Dense(8, activation="relu"),
-#     tf.keras.layers.Dense(1, activation="sigmoid")
-# ])
-# model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
-# model.fit(X_train, y_train, epochs=10, batch_size=32)
-
-# Simple single-neuron forward pass demonstration in pure Python:
+      code: `# Single-neuron forward pass (ReLU activation)
 inputs = [0.8, 0.5, 0.9]
 weights = [0.4, 0.3, 0.6]
 bias = 0.1
 z = sum(x * w for x, w in zip(inputs, weights)) + bias
-output = max(0.0, z)  # ReLU activation
+output = max(0.0, z)
 print(f"Weighted Sum (z): {z:.2f} | ReLU Output: {output:.2f}")`,
       outputPreview: "Weighted Sum (z): 1.11 | ReLU Output: 1.11",
     },
-    exercises: [
-      "Change one input to -2.0 and observe how ReLU clamps negative outputs to 0.",
-      "List the 3 steps of the Keras workflow: Build -> Compile -> Fit.",
-    ],
+    exercises: ["Test with negative inputs to see how ReLU outputs 0.0."],
     quiz: [
       {
-        question: "In TensorFlow/Keras, which method configures the optimizer, loss, and metrics?",
-        options: ["model.fit()", "model.compile()", "model.predict()", "model.evaluate()"],
+        question: "What does the ReLU activation function return for a negative input z = -3.5?",
+        options: ["-3.5", "0", "1", "3.5"],
         correctIndex: 1,
-        explanation: "model.compile() sets the optimizer, loss function, and evaluation metrics before training.",
+        explanation: "ReLU(z) = max(0, z), so negative values become 0.",
       },
     ],
-    miniAssignment: "Trace a 2-input neuron with weights [0.5, -0.3], bias 0.2, and ReLU activation for inputs [1.0, 2.0].",
-    relatedTopicIds: ["numpy-fundamentals", "data-analytics-viz"],
+    miniAssignment: "Trace a 2-input neuron with weights [0.5, -0.3], bias 0.2, and ReLU activation.",
+    relatedTopicIds: ["tensorflow-level-1", "tensorflow-level-3"],
   },
+  {
+    id: "tensorflow-level-3",
+    subjectId: "data-analytics",
+    languageName: "TensorFlow",
+    level: "Level 3: Advanced",
+    chapter: "TensorFlow & AI",
+    title: "TensorFlow L3: Compiling, Training Epochs, Loss & Evaluation",
+    intro: "Train, validate, and evaluate Keras neural networks with Adam optimizer, loss functions, and callbacks.",
+    access: "public",
+    objectives: [
+      "Configure optimizer, loss, and metrics in model.compile()",
+      "Train models with model.fit(X_train, y_train, epochs=..., validation_split=0.2)",
+      "Detect overfitting by comparing training vs validation accuracy",
+    ],
+    explanation: [
+      "During training, the optimizer (such as Adam) uses backpropagation gradients to minimize the loss function over multiple epochs. Always evaluate final performance on a held-out test set.",
+    ],
+    terminology: [
+      { term: "Epoch", definition: "One full pass of the training dataset through the network." },
+      { term: "Overfitting", definition: "When a model memorizes training data but performs poorly on validation/test data." },
+    ],
+    steps: [
+      "Use EarlyStopping callback to halt training when validation loss stops improving.",
+      "Save trained models with model.save('model.keras').",
+    ],
+    codeExample: {
+      language: "python",
+      code: `# Simulated Gradient Descent Step (minimizing squared error)
+w = 0.0
+lr = 0.1
+x, y_true = 2.0, 10.0  # target: w * 2 = 10 -> w = 5
+for epoch in range(1, 6):
+    y_pred = w * x
+    loss = (y_pred - y_true) ** 2
+    grad = 2 * (y_pred - y_true) * x
+    w -= lr * grad
+    print(f"Epoch {epoch}: w={w:.2f}, pred={y_pred:.2f}, loss={loss:.2f}")`,
+      outputPreview: "Epoch 1..5 showing weight w converging toward 5.0 and loss decreasing.",
+    },
+    exercises: ["Increase epochs to 10 and observe how close w gets to 5.0."],
+    quiz: [
+      {
+        question: "In Keras, which method configures the optimizer, loss function, and metrics?",
+        options: ["model.fit()", "model.compile()", "model.predict()", "model.evaluate()"],
+        correctIndex: 1,
+        explanation: "model.compile() configures training settings before model.fit().",
+      },
+    ],
+    miniAssignment: "Explain how Dropout and validation_split help prevent overfitting in TensorFlow.",
+    relatedTopicIds: ["tensorflow-deep-learning", "data-analytics-viz"],
+  },
+
+  // ================= VISUALIZATION & POWER BI =================
   {
     id: "data-analytics-viz",
     subjectId: "data-analytics",
+    languageName: "Data Visualization",
+    level: "Level 2: Intermediate",
     chapter: "Data Visualization & Power BI",
     title: "Data Visualization: Matplotlib, Seaborn & Power BI",
-    intro: "Choose the right chart for every business question and build interactive executive dashboards.",
+    intro: "Choose the right chart for every business question and build executive dashboards.",
     access: "public",
     objectives: [
       "Select Bar, Line, Scatter, and Histogram charts appropriately",
@@ -284,30 +554,23 @@ print(f"Weighted Sum (z): {z:.2f} | ReLU Output: {output:.2f}")`,
       "Understand Power BI data modeling and interactive slicers",
     ],
     explanation: [
-      "A great chart answers a question at a glance: use Line charts for trends over time, Bar charts for category comparisons, Histograms for distributions, and Scatter plots for correlations.",
-      "In Power BI, connecting clean tables through relationships lets you build interactive executive dashboards with KPI cards and slicers.",
+      "Use Line charts for time trends, Bar charts for category comparisons, Histograms for distributions, and Scatter plots for correlations.",
     ],
     terminology: [
-      { term: "KPI Card", definition: "A focused visual displaying a single key metric such as Total Revenue." },
-      { term: "Slicer", definition: "An on-canvas filter allowing users to slice dashboard charts by date or category." },
+      { term: "KPI Card", definition: "Focused visual displaying a single key metric like Total Revenue." },
+      { term: "Slicer", definition: "On-canvas filter in Power BI." },
     ],
-    steps: [
-      "Define the business question before picking a chart type.",
-      "Keep colors consistent and avoid cluttered 3D charts.",
-      "Verify totals against source SQL/Excel tables.",
-    ],
-    exercises: [
-      "Identify which chart best shows: (a) Monthly revenue trend, (b) Sales by city, (c) Age distribution.",
-    ],
+    steps: ["Define the question before picking a chart.", "Keep colors consistent."],
+    exercises: ["Pick the best chart for monthly revenue trend vs city-wise sales."],
     quiz: [
       {
-        question: "Which chart type is best suited for showing a continuous trend over months?",
+        question: "Which chart type best shows a continuous trend over months?",
         options: ["Pie chart", "Line chart", "Scatter plot", "Treemap"],
         correctIndex: 1,
-        explanation: "Line charts clearly show increases, decreases, and seasonality over time.",
+        explanation: "Line charts clearly show trends over time.",
       },
     ],
-    miniAssignment: "Design a 4-KPI Dashboard wireframe for a Training Institute (Admissions, Revenue, Course Mix, Completion %).",
-    relatedTopicIds: ["data-analytics-pandas", "office-excel-pivots"],
+    miniAssignment: "Design a 4-KPI Dashboard wireframe for an Institute.",
+    relatedTopicIds: ["pandas-level-3", "office-excel-pivots"],
   },
 ];
