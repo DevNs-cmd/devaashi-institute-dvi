@@ -8,6 +8,7 @@
 
 # Local SQLite database & uploaded files
 /data/
+/.vercel/
 
 # Environment files
 .env

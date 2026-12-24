@@ -10,13 +10,19 @@ const { DatabaseSync } = nodeRequire("node:sqlite") as {
   DatabaseSync: typeof DatabaseSyncType;
 };
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "devaashi-data")
+  : path.join(process.cwd(), "data");
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
+export function getUploadsDir(): string {
+  return UPLOADS_DIR;
 }
 
 const DB_PATH = path.join(DATA_DIR, "devaashi.db");

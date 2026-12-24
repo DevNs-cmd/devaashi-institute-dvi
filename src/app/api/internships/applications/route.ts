@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { getDb } from "@/lib/db";
+import { getDb, getUploadsDir } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
       );
 
     const applicationId = Number(res.lastInsertRowid);
-    const uploadsDir = path.join(process.cwd(), "data", "uploads");
+    const uploadsDir = getUploadsDir();
     if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
     const saveFile = async (field: string, docType: string) => {

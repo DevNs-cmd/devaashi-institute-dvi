@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import path from "node:path";
 import fs from "node:fs";
-import { getDb } from "@/lib/db";
+import { getDb, getUploadsDir } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
@@ -18,7 +18,7 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
 
   if (!doc) return NextResponse.json({ error: "Document not found." }, { status: 404 });
 
-  const fullPath = path.join(process.cwd(), "data", "uploads", doc.stored_path);
+  const fullPath = path.join(getUploadsDir(), doc.stored_path);
   if (!fs.existsSync(fullPath)) {
     return NextResponse.json({ error: "File missing on disk." }, { status: 404 });
   }
