@@ -146,6 +146,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
               <Search className="w-4 h-4" />
             </button>
 
+            {/* Login / Sign-in temporarily commented out
             {user ? (
               <div className="flex items-center gap-2">
                 <Link
@@ -172,6 +173,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
                 Student Login
               </Link>
             )}
+            */}
 
             <Link
               href="/admission"
@@ -216,6 +218,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
               </Link>
             ))}
             <div className="pt-3 border-t border-[#E8E9F0] flex flex-col gap-2">
+              {/* Login / Sign-in temporarily commented out
               {user ? (
                 <>
                   <Link
@@ -242,6 +245,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
                   Student Login
                 </Link>
               )}
+              */}
               <Link
                 href="/admission"
                 onClick={() => setMobileOpen(false)}

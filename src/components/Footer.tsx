@@ -116,8 +116,8 @@ export function Footer() {
             Portals & Academic
           </h3>
           <ul className="space-y-2.5 text-sm text-[#697386]">
-            <li><Link href="/login" className="hover:text-[#4B16A8]">Student Login</Link></li>
-            <li><Link href="/portal" className="hover:text-[#4B16A8]">Student Learning Portal</Link></li>
+            {/* <li><Link href="/login" className="hover:text-[#4B16A8]">Student Login</Link></li> */}
+            <li><Link href="/learning-hub" className="hover:text-[#4B16A8]">Learning Hub</Link></li>
             <li><Link href="/verify-certificate" className="hover:text-[#4B16A8]">Certificate Verification</Link></li>
             <li><Link href="/instructor" className="hover:text-[#4B16A8]">Instructor Dashboard</Link></li>
             <li><Link href="/admin" className="hover:text-[#4B16A8]">Admin Dashboard</Link></li>

@@ -175,12 +175,17 @@ export function LearningHubClient({
                 Progress: {completedCount}/{HUB_TOPICS.length} Topics ({overallPct}%)
               </span>
             ) : (
+              /* Sign in to Save Progress temporarily commented out
               <Link
                 href="/login"
                 className="px-3.5 py-1.5 rounded-lg bg-[#D8A52B] text-[#202033] font-bold"
               >
                 Sign in to Save Progress
               </Link>
+              */
+              <span className="px-3 py-1.5 rounded-full bg-white/10 font-semibold">
+                {HUB_TOPICS.length} Free Interactive Lessons
+              </span>
             )}
           </div>
         </div>
@@ -236,8 +241,8 @@ export function LearningHubClient({
 
         {/* MAIN CONTENT */}
         <div className="lg:col-span-6 space-y-8">
-          {/* Access Gate for Enrolled-Only Topics */}
-          {activeTopic.access === "enrolled" && !isLoggedIn ? (
+          {/* Access Gate temporarily disabled while login is commented out */}
+          {false && activeTopic.access === "enrolled" && !isLoggedIn ? (
             <div className="dvi-card p-8 text-center space-y-4">
               <Lock className="w-10 h-10 text-[#4B16A8] mx-auto" />
               <h2 className="text-2xl font-extrabold text-[#202033]">{activeTopic.title}</h2>

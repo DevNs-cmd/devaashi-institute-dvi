@@ -150,11 +150,19 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
+                href="/learning-hub"
+                className="dvi-btn-outline px-6 py-3.5 text-sm inline-flex items-center gap-2"
+              >
+                Learning Hub
+              </Link>
+              {/* Student Login temporarily commented out
+              <Link
                 href="/login"
                 className="dvi-btn-outline px-6 py-3.5 text-sm inline-flex items-center gap-2"
               >
                 Student Login
               </Link>
+              */}
             </div>
 
             {/* Trust Indicators */}
